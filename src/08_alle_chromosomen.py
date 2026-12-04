@@ -26,7 +26,7 @@ import genom_chrom as gc
 for m in (gf, gs, gc):
     importlib.reload(m)
 
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import SparkSession
 
 # %% Vollstaendigkeit: erwartete Dateigroesse laut Server (Bytes). Chromosomen ohne Eintrag werden nicht verarbeitet.
 ERWARTET = {1: 2390515911, 2: 2506332497, 3: 2097106049, 4: 2086491071, 5: 1899165551,

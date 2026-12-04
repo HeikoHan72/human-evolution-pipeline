@@ -26,7 +26,7 @@ import genom_spark as gs
 importlib.reload(gf)
 importlib.reload(gs)
 
-from pyspark.sql import SparkSession, DataFrame, functions as F
+from pyspark.sql import SparkSession, DataFrame
 
 # %% Spark starten
 spark = (SparkSession.builder.master("local[*]")

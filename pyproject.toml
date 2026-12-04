@@ -4,8 +4,8 @@ target-version = "py311"
 extend-exclude = ["tests"]
 
 [tool.ruff.lint]
-# Errors and undefined names only; the scripts are written as numbered Spyder-style cells.
-select = ["E9", "F63", "F7", "F82"]
+# Syntax errors and all pyflakes rules (F); the scripts are written as numbered Spyder-style cells.
+select = ["E9", "F"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
