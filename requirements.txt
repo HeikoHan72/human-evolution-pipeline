@@ -1,10 +1,12 @@
 # Main pipeline (Python 3.11, OpenJDK 21 for Spark, bcftools for one preprocessing step)
+# Versions as installed in the conda environment bde-kurs, where the pipeline was run.
+# Airflow is installed separately, see requirements-airflow.txt.
 pyspark==3.5.9
 pyarrow==20.0.0
-pandas
-pysam
-pyliftover
-psycopg2-binary
-sqlalchemy
-pymongo
-neo4j
+pandas==2.3.3
+pysam==0.23.3
+pyliftover==0.4.1
+psycopg2-binary==2.9.13
+sqlalchemy==2.0.54
+pymongo==4.18.2
+neo4j==6.3.1
