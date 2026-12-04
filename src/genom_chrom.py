@@ -15,8 +15,6 @@ from pyspark.sql import functions as F
 cfg = importlib.import_module("00_config")
 import genom_spark as gs      # ergaenze_gruppen: gemeinsame Gruppenregel (auch fuer die Pilotregionen)
 
-ZEILENLAENGE = 100            # Zeichen pro Zeile in der Ensembl-FASTA (Ahnenzustand)
-
 
 def lese_1000g(spark, chrom):
     """1000-Genomes-VCF als Text lesen; nur biallelische SNVs, Position und Haeufigkeiten aus INFO."""
@@ -40,13 +38,31 @@ def lese_1000g(spark, chrom):
                      info("AF_SAS_unrel").alias("af_sas"))
 
 
-def lese_ahnenzustand(spark, chrom):
-    """FASTA-Zeilen mit laufender Zeilennummer (0 = erste Sequenzzeile). Eine Partition, damit die Nummern stimmen."""
-    pfad = (cfg.AHNENZUSTAND / "entpackt" / "homo_sapiens_ancestor_GRCh38"
+def ahnen_pfad(chrom):
+    return (cfg.AHNENZUSTAND / "entpackt" / "homo_sapiens_ancestor_GRCh38"
             / f"homo_sapiens_ancestor_{chrom}.fa")
-    fa = spark.read.text(str(pfad)).coalesce(1).withColumn("nr", F.monotonically_increasing_id())
-    return (fa.filter("nr >= 1")                              # Kopfzeile ">ANCESTOR..." weg
-              .select((F.col("nr") - 1).alias("zeile"), F.col("value").alias("seq")))
+
+
+def lese_fasta_zeilen(spark, pfad):
+    """FASTA-Datei als Tabelle (zeile, seq); zeile 0 = erste Sequenzzeile (die Kopfzeile ">..." entfaellt).
+
+    zipWithIndex nummeriert in der Reihenfolge der Datei, auch ueber mehrere Partitionen hinweg
+    (monotonically_increasing_id nach coalesce(1) haengt dagegen von Spark-Interna ab).
+    """
+    zeilen = (spark.sparkContext.textFile(str(pfad)).zipWithIndex()
+              .filter(lambda t: t[1] >= 1)
+              .map(lambda t: (t[1] - 1, t[0])))
+    return spark.createDataFrame(zeilen, "zeile long, seq string")
+
+
+def fasta_zeilenlaenge(spark, pfad):
+    """Zeichen pro Sequenzzeile, aus der ersten Sequenzzeile der Datei gelesen (nicht fest eingebaut)."""
+    kopf_und_erste = spark.sparkContext.textFile(str(pfad)).take(2)
+    return len(kopf_und_erste[1])
+
+
+def lese_ahnenzustand(spark, chrom):
+    return lese_fasta_zeilen(spark, ahnen_pfad(chrom))
 
 
 def lese_archaische(spark, chrom):
@@ -61,9 +77,10 @@ def baue_chromosomtabelle(spark, chrom, afr_max=0.03, nichtafr_min=0.05):
     fa = lese_ahnenzustand(spark, chrom)
     arch = lese_archaische(spark, chrom)
 
-    # Ahnenzustand: Zeile = (pos-1) DIV 100, Zeichen = ((pos-1) MOD 100) + 1
-    kg = (kg.withColumn("zeile", F.floor((F.col("pos") - 1) / ZEILENLAENGE).cast("long"))
-            .withColumn("versatz", ((F.col("pos") - 1) % ZEILENLAENGE).cast("int") + 1))
+    # Ahnenzustand: Zeile = (pos-1) DIV laenge, Zeichen = ((pos-1) MOD laenge) + 1 (laenge steht in der Datei)
+    laenge = fasta_zeilenlaenge(spark, ahnen_pfad(chrom))
+    kg = (kg.withColumn("zeile", F.floor((F.col("pos") - 1) / laenge).cast("long"))
+            .withColumn("versatz", ((F.col("pos") - 1) % laenge).cast("int") + 1))
     df = (kg.join(fa, on="zeile", how="left")
             .withColumn("anc", F.expr("substring(seq, versatz, 1)"))
             .drop("seq", "zeile", "versatz"))

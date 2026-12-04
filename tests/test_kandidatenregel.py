@@ -4,14 +4,13 @@ Pro Gruppe mindestens ein Fall, dazu die Grenzen 3 % (Afrika, <=) und 5 % (Mitte
 Keine Rohdaten und keine Datenbanken noetig; Java und PySpark muessen installiert sein.
 """
 import importlib
-import os
 import sys
 from pathlib import Path
 
 import pytest
 
 pytest.importorskip("pysam")        # genom_funktionen importiert pysam
-pyspark_sql = pytest.importorskip("pyspark.sql")
+pytest.importorskip("pyspark.sql")
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
@@ -57,17 +56,6 @@ SCHEMA = ("pos long, ref string, alt string, anc string, af_afr double, af_amr d
           "af_eur double, af_sas double, alt_n string, altai string, vindija string, denisova string, "
           "chagyrskaya string")
 NAMEN = list(FAELLE)
-
-
-@pytest.fixture(scope="module")
-def spark():
-    os.environ["PYSPARK_PYTHON"] = sys.executable          # Worker = dieselbe Python-Version wie der Test
-    s = (pyspark_sql.SparkSession.builder.master("local[1]").appName("test_kandidatenregel")
-         .config("spark.ui.enabled", "false").config("spark.sql.shuffle.partitions", "2")
-         .config("spark.driver.bindAddress", "127.0.0.1").getOrCreate())
-    s.sparkContext.setLogLevel("ERROR")
-    yield s
-    s.stop()
 
 
 def _tabelle(spark):
