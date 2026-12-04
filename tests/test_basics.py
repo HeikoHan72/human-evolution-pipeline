@@ -1,5 +1,6 @@
 """Small unit tests for the pure helper functions (no Spark, no databases, no raw data needed)."""
 import importlib
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -64,3 +65,40 @@ def test_gene_als_tupel_entspricht_den_bisherigen_listen_der_skripte_12_bis_14()
         ("OAS3", "OAS", "chr12", 112938474, 112973251, "+"),
         ("OAS2", "OAS", "chr12", 112978519, 113011723, "+"),
     ]
+
+
+def test_chromosomenliste_standard_sind_alle_22(monkeypatch):
+    monkeypatch.delenv("GENOM_CHROMOSOMEN", raising=False)
+    assert cfg.chromosomen_aus_umgebung() == list(range(1, 23))
+    monkeypatch.setenv("GENOM_CHROMOSOMEN", "  ")
+    assert cfg.chromosomen_aus_umgebung() == list(range(1, 23))
+
+
+def test_chromosomenliste_aus_umgebung(monkeypatch):
+    monkeypatch.setenv("GENOM_CHROMOSOMEN", "21")
+    assert cfg.chromosomen_aus_umgebung() == [21]
+    monkeypatch.setenv("GENOM_CHROMOSOMEN", "19, 20,21")
+    assert cfg.chromosomen_aus_umgebung() == [19, 20, 21]
+
+
+@pytest.mark.parametrize("text", ["0", "23", "abc", "21,x", "21,,22"])
+def test_chromosomenliste_ungueltig_stoppt_mit_klarer_meldung(monkeypatch, text):
+    monkeypatch.setenv("GENOM_CHROMOSOMEN", text)
+    with pytest.raises(SystemExit):
+        cfg.chromosomen_aus_umgebung()
+
+
+def _frische_config():
+    """00_config als eigene Modulinstanz laden, damit die gemeinsame `cfg` in anderen Tests unveraendert bleibt."""
+    spec = importlib.util.spec_from_file_location("config_frisch", SRC / "00_config.py")
+    modul = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modul)
+    return modul
+
+
+def test_ausgabeordner_ist_per_umgebungsvariable_umlenkbar(monkeypatch, tmp_path):
+    monkeypatch.delenv("GENOM_AUSGABE", raising=False)
+    standard = _frische_config()
+    assert standard.AUSGABE == standard.BASIS / "Ausgabe"
+    monkeypatch.setenv("GENOM_AUSGABE", str(tmp_path / "test_ausgabe"))
+    assert _frische_config().AUSGABE == tmp_path / "test_ausgabe"

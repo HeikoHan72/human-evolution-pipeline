@@ -34,7 +34,7 @@ ERWARTET = {1: 2390515911, 2: 2506332497, 3: 2097106049, 4: 2086491071, 5: 18991
             11: 1444152921, 12: 1418304697, 13: 1073594120, 14: 966241761, 15: 885687136,
             16: 961378545, 17: 861943967, 18: 834387264, 19: 717737562, 20: 687320087,
             21: 427136458, 22: 445701977}
-REIHENFOLGE = list(range(1, 23))   # alle 22 Chromosomen; fertige werden uebersprungen
+REIHENFOLGE = cfg.chromosomen_aus_umgebung()   # Standard: alle 22 (fertige werden uebersprungen); Testlauf z. B. GENOM_CHROMOSOMEN=21
 ZIEL = cfg.AUSGABE / "chromosomen.parquet"
 
 # %% Spark (sparsam wegen Akademie-Browser)

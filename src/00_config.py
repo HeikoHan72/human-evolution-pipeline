@@ -43,10 +43,27 @@ def env(name, default=None):
     return wert
 
 
+def chromosomen_aus_umgebung(standard=range(1, 23)):
+    """Liest GENOM_CHROMOSOMEN (z. B. "21" oder "19,20,21") als Liste von Zahlen 1 bis 22.
+    Nicht gesetzt oder leer: alle Chromosomen aus `standard`."""
+    text = os.environ.get("GENOM_CHROMOSOMEN", "").strip()
+    if not text:
+        return list(standard)
+    try:
+        nummern = [int(teil) for teil in text.split(",")]
+    except ValueError:
+        raise SystemExit(f"GENOM_CHROMOSOMEN muss kommagetrennte Zahlen enthalten, gefunden: {text!r}")
+    ausserhalb = [n for n in nummern if not 1 <= n <= 22]
+    if ausserhalb:
+        raise SystemExit(f"GENOM_CHROMOSOMEN: nur 1 bis 22 erlaubt, gefunden: {ausserhalb}")
+    return nummern
+
+
 # GENOM_BASIS: Ordner mit Datensaetze/, Ausgabe/ und Zwischen/ (Standard: <Repository>/data)
 BASIS = Path(os.environ.get("GENOM_BASIS", REPO / "data"))
 DATEN = BASIS / "Datensätze"
-AUSGABE = BASIS / "Ausgabe"          # hier landen Parquet- und JSON-Ergebnisse
+# GENOM_AUSGABE: eigener Ausgabeordner, z. B. ein leerer Ordner fuer einen Testlauf (der Ordner darueber muss existieren)
+AUSGABE = Path(os.environ.get("GENOM_AUSGABE", BASIS / "Ausgabe"))   # hier landen Parquet- und JSON-Ergebnisse
 
 NEANDERTALER = DATEN / "Neandertaler_hg38"
 UST_ISHIM = DATEN / "UstIshim_hg19"
