@@ -51,3 +51,16 @@ def test_missing_secret_stops_with_clear_message(monkeypatch):
     monkeypatch.delenv("POSTGRES_PASSWORD", raising=False)
     with pytest.raises(SystemExit):
         cfg.env("POSTGRES_PASSWORD")
+
+
+def test_gene_als_tupel_entspricht_den_bisherigen_listen_der_skripte_12_bis_14():
+    """Dieselben sieben Gene, Regionen und Koordinaten wie vorher in den drei Skripten (hier fest eingetragen)."""
+    assert cfg.gene_als_tupel() == [
+        ("TLR10", "TLR", "chr4", 38772238, 38782990, "-"),
+        ("TLR1", "TLR", "chr4", 38787569, 38805644, "-"),
+        ("TLR6", "TLR", "chr4", 38822897, 38868390, "-"),
+        ("STAT2", "STAT2", "chr12", 56341597, 56360107, "-"),
+        ("OAS1", "OAS", "chr12", 112906962, 112933219, "+"),
+        ("OAS3", "OAS", "chr12", 112938474, 112973251, "+"),
+        ("OAS2", "OAS", "chr12", 112978519, 113011723, "+"),
+    ]

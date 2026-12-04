@@ -42,16 +42,7 @@ POPULATIONEN = {
     "EUR": ["CEU", "FIN", "GBR", "IBS", "TSI"],
     "SAS": ["BEB", "GIH", "ITU", "PJL", "STU"],
 }
-# Gene (GRCh38, aus der NCBI-Annotation GCF_000001405.40): gen, region, chrom, start, ende, strang
-GENE = [
-    ("TLR10", "TLR", "chr4", 38772238, 38782990, "-"),
-    ("TLR1", "TLR", "chr4", 38787569, 38805644, "-"),
-    ("TLR6", "TLR", "chr4", 38822897, 38868390, "-"),
-    ("STAT2", "STAT2", "chr12", 56341597, 56360107, "-"),
-    ("OAS1", "OAS", "chr12", 112906962, 112933219, "+"),
-    ("OAS3", "OAS", "chr12", 112938474, 112973251, "+"),
-    ("OAS2", "OAS", "chr12", 112978519, 113011723, "+"),
-]
+GENE = cfg.gene_als_tupel()      # (gen, region, chrom, start, ende, strang), aus 00_config
 
 # %% Datenbank anlegen, falls sie fehlt
 admin = psycopg2.connect(host=DB_HOST, port=DB_PORT, user=DB_USER, password=DB_PASS, dbname="postgres")

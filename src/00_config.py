@@ -85,6 +85,17 @@ REGIONEN = {
     "OAS":   {"chrom": 12, "start": 112906962, "ende": 113011723},
 }
 
+def gene_als_tupel():
+    """Gene als Liste (gen, region, "chrN", start, ende, strang) fuer die Datenbank-Skripte 12 bis 14.
+    Reihenfolge wie in GENE; die Region ist die Pilotregion, in der das Gen liegt (aus REGIONEN abgeleitet)."""
+    ergebnis = []
+    for name, g in GENE.items():
+        region = next(r for r, f in REGIONEN.items()
+                      if f["chrom"] == g["chrom"] and f["start"] <= g["start"] and g["ende"] <= f["ende"])
+        ergebnis.append((name, region, f"chr{g['chrom']}", g["start"], g["ende"], g["strang"]))
+    return ergebnis
+
+
 # %% Selbsttest: Dateien vorhanden?  (laeuft nur, wenn die Datei direkt gestartet wird)
 if __name__ == "__main__":
     print("BASIS vorhanden:", BASIS.exists())
