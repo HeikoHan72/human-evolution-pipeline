@@ -30,9 +30,12 @@ CODE = os.environ.get("GENOM_CODE", str(Path(__file__).resolve().parent))   # Or
 
 # Python-Umgebung der Skripte. Standard: Schwester-Environment bde-kurs neben dem aktiven Airflow-Environment.
 # Ueberschreibbar mit der Umgebungsvariable GENOM_ENV (Pfad zum Environment-Ordner).
+# JAVA_HOME wird nur gesetzt, wenn das Environment selbst ein Java mitbringt (bin/java); sonst nutzt Spark das
+# Java aus dem PATH (System-Java).
 ENV_SETUP = (
     'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; '
-    'export PATH="$ENV/bin:$PATH" JAVA_HOME="$ENV"; '
+    'export PATH="$ENV/bin:$PATH"; '
+    '[ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; '
 )
 
 SKRIPTE = {
