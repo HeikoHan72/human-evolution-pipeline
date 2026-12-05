@@ -1,0 +1,53 @@
+# The three databases of the pipeline (scripts 12 to 14) for local use.
+#
+# Usage:
+#   cp .env.example .env     # set POSTGRES_PASSWORD and NEO4J_PASSWORD, never commit .env
+#   docker compose up -d
+#   docker compose down      # stops the containers, the data stays in the named volumes
+#
+# Ports and names match .env.example, so the scripts run without changes.
+# The ports are bound to 127.0.0.1 only (MongoDB runs without a password).
+# If PostgreSQL, MongoDB or Neo4j already run on this machine, stop them first
+# (port already in use) or change the host ports below.
+
+name: human-evolution
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: genom-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - genom_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7.0
+    container_name: genom-mongodb
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - genom_mongodata:/data/db
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5.26
+    container_name: genom-neo4j
+    environment:
+      # The Neo4j image only knows the user "neo4j", so NEO4J_USER in .env must stay "neo4j".
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:7474:7474"   # browser
+      - "127.0.0.1:7687:7687"   # bolt
+    volumes:
+      - genom_neo4jdata:/data
+    restart: unless-stopped
+
+volumes:
+  genom_pgdata:
+  genom_mongodata:
+  genom_neo4jdata:
