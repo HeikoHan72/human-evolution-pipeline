@@ -17,5 +17,5 @@ Offline-Dashboard `docs/index.html` (Skripte 15 und 16). Die Rohdaten (ca. 80 GB
 stehen in der Dokumentation. Zugangsdaten kommen aus einer `.env`-Datei (Vorlage `.env.example`).
 
 **Grenzen:** zwei Personenmengen (2.504 Unverwandte für die Regel, 2.590 Gründer für die Häufigkeiten), Literatur
-nur für OAS geprüft, Spark-Tasks nicht über den DAG getestet, Schwellen 3 % und 5 % sind eigene Entscheidungen.
+nur für OAS geprüft, DAG-Tasks 08 bis 11 über Chromosom 21 aus leerem Ordner getestet (12 bis 14 separat), Schwellen 3 % und 5 % sind eigene Entscheidungen.
 Die vollständige Liste steht im Abschnitt "Limitations" der englischen README.

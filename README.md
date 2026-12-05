@@ -148,6 +148,15 @@ python src/15_dashboard_daten.py && python src/16_dashboard_bauen.py
 
 Without the raw data you can still open the result files in `results/` and the dashboard in `docs/index.html`.
 
+Small test run on one chromosome, writing to a separate empty folder (the folder above it must exist; steps 12-14
+are left out because they rebuild the databases):
+
+```bash
+export GENOM_AUSGABE=/path/to/empty/test_output GENOM_CHROMOSOMEN=21
+python src/08_alle_chromosomen.py && python src/09_scan_pro_megabase.py
+python src/10_kandidaten_populationen.py && python src/11_export_fuer_datenbanken.py
+```
+
 Tests and lint (no raw data needed):
 
 ```bash
@@ -180,11 +189,16 @@ Stated plainly, because they matter more than the headline numbers:
   3 % although the rule says <= 3 %.
 - **Literature checked for OAS only** (Sams et al. 2016, Genome Biology, DOI 10.1186/s13059-016-1098-6).
   Literature on TLR1/6/10 and STAT2 was not verified.
-- **Pipeline testing.** The steps were run one by one. In the Airflow DAG only the Neo4j task was run end to end;
-  the Spark tasks were not tested through the DAG, there was no complete rerun from an empty output folder, and no
-  Airflow webserver/scheduler was set up.
+- **Pipeline testing.** CI runs `ruff` and `pytest` on every push. The tests cover the helper functions and the
+  candidate rule (one case per group, both thresholds at their boundary, local SparkSession). The Airflow DAG tasks
+  08 to 11 were run one by one with `airflow tasks test` on chromosome 21 from an empty output folder; the result is
+  row-for-row identical to the earlier full run for that chromosome. Steps 12 to 14 were run separately on the full
+  data, through the DAG only the Neo4j task was run. Not done: a scheduled DAG run of the whole chain over all 22
+  chromosomes, and an Airflow webserver/scheduler setup.
 - **Thresholds** (3 % / 5 %) are own decisions and were not tuned or validated.
-- The gene list is defined three times (scripts 12, 13, 14).
+- **Boundary rounding.** Where the reference base is the derived base, the frequency is computed as 1 - AF. In
+  floating point, 1 - 0.97 is slightly above 0.03, so a variant with an African frequency of exactly 97 % is just
+  outside the 3 % limit. This only matters for values exactly on a threshold.
 - The quality of the archaic genotype calls was taken from the source as is.
 
 ## Roadmap
@@ -192,15 +206,16 @@ Stated plainly, because they matter more than the headline numbers:
 - [x] Apache Superset dashboard on the PostgreSQL database (`superset/`, three charts), in addition to the
       offline dashboard. Still open: more charts (candidate strength, genome scan per window).
 - [ ] `docker-compose.yml` for the three databases.
-- [ ] Run the Spark tasks end to end through the Airflow DAG.
-- [ ] Define the gene list once and import it in 12-14.
+- [x] Run the Spark tasks through the Airflow DAG from an empty output folder (chromosome 21, steps 08 to 11).
+- [x] Define the gene list once (`00_config.py`) and import it in 12-14.
+- [ ] Run steps 12 to 14 through the DAG against separate test databases.
 
 ## Repository layout
 
 ```
 src/        pipeline scripts and shared modules
 scripts/    one-off preprocessing (bcftools)
-tests/      unit tests for the helper functions
+tests/      unit tests: helper functions and the candidate rule (local SparkSession)
 results/    small result files (scan per 1 Mb, mean frequency per population)
 docs/       GitHub Pages dashboard (index.html), images, documentation PDF
 ```
