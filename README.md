@@ -120,7 +120,8 @@ Spark runs locally (`local[4]`, 4 GB, 16 shuffle partitions).
 
 ## Quickstart
 
-Requirements: Python 3.11, Java (OpenJDK 21), `bcftools`, and for steps 12-14 running PostgreSQL, MongoDB and Neo4j.
+Requirements: Python 3.11, Java (OpenJDK 21), `bcftools`, and for steps 12-14 PostgreSQL, MongoDB and Neo4j
+(running locally or started with `docker compose up -d`, passwords from `.env`).
 
 ```bash
 git clone https://github.com/HeikoHan72/human-evolution-pipeline.git && cd human-evolution-pipeline
@@ -190,11 +191,11 @@ Stated plainly, because they matter more than the headline numbers:
 - **Literature checked for OAS only** (Sams et al. 2016, Genome Biology, DOI 10.1186/s13059-016-1098-6).
   Literature on TLR1/6/10 and STAT2 was not verified.
 - **Pipeline testing.** CI runs `ruff` and `pytest` on every push. The tests cover the helper functions and the
-  candidate rule (one case per group, both thresholds at their boundary, local SparkSession). The Airflow DAG tasks
-  08 to 11 were run one by one with `airflow tasks test` on chromosome 21 from an empty output folder; the result is
-  row-for-row identical to the earlier full run for that chromosome. Steps 12 to 14 were run separately on the full
-  data, through the DAG only the Neo4j task was run. Not done: a scheduled DAG run of the whole chain over all 22
-  chromosomes, and an Airflow webserver/scheduler setup.
+  candidate rule (one case per group, both thresholds at their boundary, local SparkSession). The whole Airflow DAG
+  (tasks 08 to 14) was run in one `airflow dags test` run on chromosome 21 from an empty output folder and empty test
+  databases (`docker-compose.yml`); all seven tasks succeeded. In an earlier single-task test, the result of tasks
+  08 to 11 was row-for-row identical to the earlier full run for that chromosome. Not done: a scheduled DAG run of
+  the whole chain over all 22 chromosomes, and an Airflow webserver/scheduler setup.
 - **Thresholds** (3 % / 5 %) are own decisions and were not tuned or validated.
 - **Boundary rounding.** Where the reference base is the derived base, the frequency is computed as 1 - AF. In
   floating point, 1 - 0.97 is slightly above 0.03, so a variant with an African frequency of exactly 97 % is just
@@ -205,10 +206,10 @@ Stated plainly, because they matter more than the headline numbers:
 
 - [x] Apache Superset dashboard on the PostgreSQL database (`superset/`, three charts), in addition to the
       offline dashboard. Still open: more charts (candidate strength, genome scan per window).
-- [ ] `docker-compose.yml` for the three databases.
+- [x] `docker-compose.yml` for the three databases.
 - [x] Run the Spark tasks through the Airflow DAG from an empty output folder (chromosome 21, steps 08 to 11).
 - [x] Define the gene list once (`00_config.py`) and import it in 12-14.
-- [ ] Run steps 12 to 14 through the DAG against separate test databases.
+- [x] Run steps 12 to 14 through the DAG against separate test databases (`docker-compose.yml`, chromosome 21).
 
 ## Repository layout
 

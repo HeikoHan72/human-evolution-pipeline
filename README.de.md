@@ -14,8 +14,9 @@ Die Kandidaten sind bei Nicht-Afrikanern im Mittel mit 8,6 bis 11,8 % häufig, b
 
 **Aufbau:** Skripte 08 bis 14 (Spark, PostgreSQL, MongoDB, Neo4j), Airflow-DAG `src/genom_pipeline.py`,
 Offline-Dashboard `docs/index.html` (Skripte 15 und 16). Die Rohdaten (ca. 80 GB) sind nicht enthalten, Quellen
-stehen in der Dokumentation. Zugangsdaten kommen aus einer `.env`-Datei (Vorlage `.env.example`).
+stehen in der Dokumentation. Zugangsdaten kommen aus einer `.env`-Datei (Vorlage `.env.example`). Die drei
+Datenbanken lassen sich mit `docker compose up -d` starten (`docker-compose.yml`).
 
 **Grenzen:** zwei Personenmengen (2.504 Unverwandte für die Regel, 2.590 Gründer für die Häufigkeiten), Literatur
-nur für OAS geprüft, DAG-Tasks 08 bis 11 über Chromosom 21 aus leerem Ordner getestet (12 bis 14 separat), Schwellen 3 % und 5 % sind eigene Entscheidungen.
+nur für OAS geprüft, Airflow-DAG (Tasks 08 bis 14) über Chromosom 21 aus leerem Ordner und mit leeren Test-Datenbanken getestet, Schwellen 3 % und 5 % sind eigene Entscheidungen.
 Die vollständige Liste steht im Abschnitt "Limitations" der englischen README.
