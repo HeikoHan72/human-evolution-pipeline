@@ -120,9 +120,11 @@ coll.create_index([("region", ASCENDING)])
 print("Indizes:", [i["name"] for i in coll.list_indexes()])
 
 # %% Beispieldokument
-bsp = coll.find_one({"gen": "OAS1"}, {"haeufigkeiten": {"$slice": 2}})
+# Bevorzugt ein OAS1-Dokument. Ohne OAS1 (z. B. Testlauf ueber ein anderes Chromosom) ersatzweise irgendein Dokument.
+bsp = (coll.find_one({"gen": "OAS1"}, {"haeufigkeiten": {"$slice": 2}})
+       or coll.find_one({}, {"haeufigkeiten": {"$slice": 2}}))
 print("\nBeispieldokument (Haeufigkeitsliste auf 2 Eintraege gekuerzt):")
-for kk, v in bsp.items():
+for kk, v in (bsp or {}).items():
     print(f"  {kk}: {v}")
 
 # %% Abfragen (Aggregation Pipeline)
