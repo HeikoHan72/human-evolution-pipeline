@@ -192,10 +192,19 @@ Stated plainly, because they matter more than the headline numbers:
   Literature on TLR1/6/10 and STAT2 was not verified.
 - **Pipeline testing.** CI runs `ruff` and `pytest` on every push. The tests cover the helper functions and the
   candidate rule (one case per group, both thresholds at their boundary, local SparkSession). The whole Airflow DAG
-  (tasks 08 to 14) was run in one `airflow dags test` run on chromosome 21 from an empty output folder and empty test
-  databases (`docker-compose.yml`); all seven tasks succeeded. In an earlier single-task test, the result of tasks
-  08 to 11 was row-for-row identical to the earlier full run for that chromosome. Not done: a scheduled DAG run of
-  the whole chain over all 22 chromosomes, and an Airflow webserver/scheduler setup.
+  (tasks 08 to 14) was run in one `airflow dags test` run on chromosome 21 and in a second run on chromosomes 4 and 12,
+  which contain the pilot regions, each from an empty output folder and empty test databases (`docker-compose.yml`);
+  all seven tasks succeeded both times.
+  - Chromosomes 4 and 12 (test run on December 7, 2026, code state `e01610b`): 7,143,652 SNVs, 13,203
+    candidates (chr4 6,267, chr12 6,936, equal to the full run), 343,278 frequency rows (13,203 x 26). Neo4j holds
+    the 81 pilot candidates (OAS 51, TLR 30) as a graph of 126 nodes and 2,536 relationships. STAT2 again has 0
+    candidates. Log: [docs/validation/dag_test_chromosom_4_12.log](docs/validation/dag_test_chromosom_4_12.log) (copy
+    with paths, host name and IP address replaced, colour codes removed and carriage returns turned into line breaks;
+    details in the header of the file). The "expected" values printed by scripts 12 and 13 refer to the full run over
+    all 22 chromosomes.
+  - In an earlier single-task test, the result of tasks 08 to 11 was row-for-row identical to the earlier full run for
+    chromosome 21. For chromosomes 4 and 12 only the counts were compared, not the rows.
+  - Not done: a scheduled DAG run of the whole chain over all 22 chromosomes, and an Airflow webserver/scheduler setup.
 - **Thresholds** (3 % / 5 %) are own decisions and were not tuned or validated.
 - **Boundary rounding.** Where the reference base is the derived base, the frequency is computed as 1 - AF. In
   floating point, 1 - 0.97 is slightly above 0.03, so a variant with an African frequency of exactly 97 % is just
@@ -209,7 +218,7 @@ Stated plainly, because they matter more than the headline numbers:
 - [x] `docker-compose.yml` for the three databases.
 - [x] Run the Spark tasks through the Airflow DAG from an empty output folder (chromosome 21, steps 08 to 11).
 - [x] Define the gene list once (`00_config.py`) and import it in 12-14.
-- [x] Run steps 12 to 14 through the DAG against separate test databases (`docker-compose.yml`, chromosome 21).
+- [x] Run steps 12 to 14 through the DAG against separate test databases (`docker-compose.yml`, chromosome 21, and chromosomes 4 and 12 with the pilot regions).
 
 ## Repository layout
 

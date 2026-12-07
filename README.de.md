@@ -18,5 +18,5 @@ stehen in der Dokumentation. Zugangsdaten kommen aus einer `.env`-Datei (Vorlage
 Datenbanken lassen sich mit `docker compose up -d` starten (`docker-compose.yml`).
 
 **Grenzen:** zwei Personenmengen (2.504 Unverwandte für die Regel, 2.590 Gründer für die Häufigkeiten), Literatur
-nur für OAS geprüft, Airflow-DAG (Tasks 08 bis 14) über Chromosom 21 aus leerem Ordner und mit leeren Test-Datenbanken getestet, Schwellen 3 % und 5 % sind eigene Entscheidungen.
+nur für OAS geprüft, Airflow-DAG (Tasks 08 bis 14) über Chromosom 21 sowie über Chromosom 4 und 12 (mit den Pilotregionen), jeweils aus leerem Ordner und mit leeren Test-Datenbanken getestet (Protokoll: [docs/validation/dag_test_chromosom_4_12.log](docs/validation/dag_test_chromosom_4_12.log); Kopie: Pfade, Rechnername und IP-Adresse ersetzt, Farbcodes entfernt, Wagenrückläufe durch Zeilenumbrüche ersetzt, Einzelheiten in den Kopfzeilen der Datei), Schwellen 3 % und 5 % sind eigene Entscheidungen.
 Die vollständige Liste steht im Abschnitt "Limitations" der englischen README.
