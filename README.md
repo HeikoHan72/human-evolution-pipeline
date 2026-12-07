@@ -77,8 +77,9 @@ the genotypes of four archaic genomes. A variant becomes a **candidate** (group
 3. it is more common in non-Africans (mean of AMR/EAS/EUR/SAS >= 5 %).
 
 The derived base is a role per site, not a fixed letter. Condition 2 is part of the rule, so "rare in Africa"
-is not independent evidence for archaic origin. The 3 % / 5 % thresholds are my own decisions. The mean in
-condition 3 is unweighted: each of the four groups counts equally, regardless of its sample size. As a
+is not independent evidence for archaic origin. The 3 % / 5 % thresholds are my own decisions. The unweighted mean in
+condition 3 gives each of the four non-African superpopulations equal influence in candidate selection, independent of
+differences in sample size. As a
 sensitivity check on chr12, a mean weighted by sample size (1000 Genomes phase 3 group sizes, not re-checked
 against the VCF) selects 7,014 instead of 6,936 variants; 6,845 are in both sets.
 
