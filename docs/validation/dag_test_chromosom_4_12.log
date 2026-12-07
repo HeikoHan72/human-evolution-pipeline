@@ -1,0 +1,1106 @@
+# Kopie von dag_lauf6.log: airflow dags test genom_pipeline, Chromosomen 4 und 12, 07.12.2026.
+# Getesteter Stand: Commit e01610b. Diese Zuordnung beruht auf einer nachtraeglichen Pruefung des lokalen Codestands, sie geht nicht aus dem Log hervor (das Log enthaelt keine Commit-Angabe).
+# Gegenueber dem Original wurden ausschliesslich folgende Aenderungen vorgenommen:
+# 1. Ersetzt: lokale Pfade durch <REPO>, <PROJEKT>, <HOME>; Rechnername durch <Rechnername>; IP-Adresse durch <IP-Adresse>.
+# 2. Entfernt: ANSI-Farbcodes (ESC[0m und ESC[34m, zusammen 2802 Stueck). Der Text dahinter ist unveraendert.
+# 3. Wagenruecklaeufe (CR, 392 Zeichen in 208 Folgen; sie stehen nur in Zeilen mit Fortschrittsanzeigen von Spark) wurden durch je einen Zeilenumbruch ersetzt. Dadurch hat der Log-Teil 1097 statt 889 Zeilen.
+# 4. Diese Kopfzeilen wurden vorangestellt. Es wurde keine Log-Zeile entfernt.
+# Die Ausgabe der Tasks steht doppelt im Log (einmal im Klartext-Format, einmal im Format der Airflow-Konsole), einige Airflow-Meldungen nur einmal.
+# Die Skripte 12 und 13 nennen bei 'erwartet' die Werte des Vollaufs ueber alle 22 Chromosomen.
+nohup: Eingabe wird ignoriert
+<HOME>/miniconda3/envs/bde-kurs-airflow/lib/python3.11/site-packages/airflow/utils/dot_renderer.py:29 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-07T15:12:37.817+0100] {dagbag.py:545} INFO - Filling up the DagBag from <REPO>/src
+[2026-12-07T15:12:38.161+0100] {dag.py:4199} INFO - dagrun id: genom_pipeline
+[2026-12-07T15:12:38.180+0100] {dag.py:4215} INFO - created dagrun <DagRun genom_pipeline @ 2026-12-07 00:00:00+00:00: manual__2026-12-07T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-07T15:12:38.195+0100] {dag.py:4161} INFO - [DAG TEST] starting task_id=chromosomen_08 map_index=-1
+[2026-12-07T15:12:38.195+0100] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: genom_pipeline.chromosomen_08 manual__2026-12-07T00:00:00+00:00 [scheduled]>
+[2026-12-07 15:12:38,236] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='chromosomen_08' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T15:12:38.236+0100] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='chromosomen_08' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T15:12:38.238+0100] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07 15:12:38,255] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T15:12:38.255+0100] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07 15:12:38,255] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "08_alle_chromosomen.py"']
+[2026-12-07T15:12:38.255+0100] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "08_alle_chromosomen.py"']
+[2026-12-07 15:12:38,263] {subprocess.py:86} INFO - Output:
+[2026-12-07T15:12:38.263+0100] {subprocess.py:86} INFO - Output:
+[2026-12-07 15:12:39,950] {subprocess.py:93} INFO - 26/12/07 15:12:39 WARN Utils: Your hostname, <Rechnername> resolves to a loopback address: 127.0.1.1; using <IP-Adresse> instead (on interface wlo1)
+[2026-12-07T15:12:39.950+0100] {subprocess.py:93} INFO - 26/12/07 15:12:39 WARN Utils: Your hostname, <Rechnername> resolves to a loopback address: 127.0.1.1; using <IP-Adresse> instead (on interface wlo1)
+[2026-12-07 15:12:39,951] {subprocess.py:93} INFO - 26/12/07 15:12:39 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+[2026-12-07T15:12:39.951+0100] {subprocess.py:93} INFO - 26/12/07 15:12:39 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+[2026-12-07 15:12:40,172] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-12-07T15:12:40.172+0100] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-12-07 15:12:40,172] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07T15:12:40.172+0100] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07 15:12:40,310] {subprocess.py:93} INFO - 26/12/07 15:12:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07T15:12:40.310+0100] {subprocess.py:93} INFO - 26/12/07 15:12:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07 15:12:51,414] {subprocess.py:93} INFO - 
+[Stage 0:>                                                          (0 + 4) / 6]
+[Stage 0:=============================>                             (3 + 3) / 6]
+[Stage 0:=======================================>                   (4 + 2) / 6]
+[Stage 0:=================================================>         (5 + 1) / 6]
+                                                                                
+[Stage 2:>    (0 + 1) / 1][Stage 3:>    (0 + 3) / 6][Stage 4:>    (0 + 0) / 1]
+[Stage 2:>    (0 + 1) / 1][Stage 3:==>  (3 + 3) / 6][Stage 4:>    (0 + 0) / 1]
+[Stage 2:>    (0 + 1) / 1][Stage 3:===> (4 + 2) / 6][Stage 4:>    (0 + 1) / 1]
+[Stage 2:>                  (0 + 1) / 1][Stage 4:>                  (0 + 1) / 1]
+26/12/07 15:12:51 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[2026-12-07T15:12:51.414+0100] {subprocess.py:93} INFO - 
+[Stage 0:>                                                          (0 + 4) / 6]
+[Stage 0:=============================>                             (3 + 3) / 6]
+[Stage 0:=======================================>                   (4 + 2) / 6]
+[Stage 0:=================================================>         (5 + 1) / 6]
+                                                                                
+[Stage 2:>    (0 + 1) / 1][Stage 3:>    (0 + 3) / 6][Stage 4:>    (0 + 0) / 1]
+[Stage 2:>    (0 + 1) / 1][Stage 3:==>  (3 + 3) / 6][Stage 4:>    (0 + 0) / 1]
+[Stage 2:>    (0 + 1) / 1][Stage 3:===> (4 + 2) / 6][Stage 4:>    (0 + 1) / 1]
+[Stage 2:>                  (0 + 1) / 1][Stage 4:>                  (0 + 1) / 1]
+26/12/07 15:12:51 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[2026-12-07 15:22:44,266] {subprocess.py:93} INFO - 
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 7:>                                                          (0 + 4) / 6]
+[Stage 7:=======================================>                   (4 + 2) / 6]
+[Stage 7:=================================================>         (5 + 1) / 6]
+[Stage 12:>                                                         (0 + 4) / 6]
+[Stage 12:=============================>                            (3 + 3) / 6]
+[Stage 12:======================================>                   (4 + 2) / 6]
+[Stage 12:================================================>         (5 + 1) / 6]
+                                                                                
+[Stage 17:>                                                         (0 + 4) / 4]
+[Stage 17:=============================>                            (2 + 2) / 4]
+                                                                                
+[Stage 19:>   (0 + 1) / 1][Stage 20:>   (0 + 3) / 4][Stage 21:>   (0 + 0) / 1]
+[Stage 19:>   (0 + 1) / 1][Stage 20:==> (2 + 2) / 4][Stage 21:>   (0 + 1) / 1]
+[Stage 19:>   (0 + 1) / 1][Stage 20:===>(3 + 1) / 4][Stage 21:>   (0 + 1) / 1]
+[Stage 19:>                 (0 + 1) / 1][Stage 21:>                 (0 + 1) / 1]
+[Stage 19:>                                                         (0 + 1) / 1]
+[Stage 19:>                                                         (0 + 1) / 1]
+[Stage 19:>                                                         (0 + 1) / 1]
+[Stage 19:>                                                         (0 + 1) / 1]
+[Stage 24:>                                                         (0 + 4) / 4]
+[Stage 29:>                                                         (0 + 4) / 4]
+                                                                                
+[Stage 35:>                                                         (0 + 4) / 5]
+                                                                                
+chr4: 4264103 Zeilen geschrieben in 354 Sekunden
+[2026-12-07T15:22:44.266+0100] {subprocess.py:93} INFO - 
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 2:>                                                          (0 + 1) / 1]
+[Stage 7:>                                                          (0 + 4) / 6]
+[Stage 7:=======================================>                   (4 + 2) / 6]
+[Stage 7:=================================================>         (5 + 1) / 6]
+[Stage 12:>                                                         (0 + 4) / 6]
+[Stage 12:=============================>                            (3 + 3) / 6]
+[Stage 12:======================================>                   (4 + 2) / 6]
+[Stage 12:================================================>         (5 + 1) / 6]
+                                                                                
+[Stage 17:>                                                         (0 + 4) / 4]
+[Stage 17:=============================>                            (2 + 2) / 4]
+                                                                                
+[Stage 19:>   (0 + 1) / 1][Stage 20:>   (0 + 3) / 4][Stage 21:>   (0 + 0) / 1]
+[Stage 19:>   (0 + 1) / 1][Stage 20:==> (2 + 2) / 4][Stage 21:>   (0 + 1) / 1]
+[Stage 19:>   (0 + 1) / 1][Stage 20:===>(3 + 1) / 4][Stage 21:>   (0 + 1) / 1]
+[Stage 19:>                 (0 + 1) / 1][Stage 21:>                 (0 + 1) / 1]
+[Stage 19:>                                                         (0 + 1) / 1]
+[Stage 19:>                                                         (0 + 1) / 1]
+[Stage 19:>                                                         (0 + 1) / 1]
+[Stage 19:>                                                         (0 + 1) / 1]
+[Stage 24:>                                                         (0 + 4) / 4]
+[Stage 29:>                                                         (0 + 4) / 4]
+                                                                                
+[Stage 35:>                                                         (0 + 4) / 5]
+                                                                                
+chr4: 4264103 Zeilen geschrieben in 354 Sekunden
+[2026-12-07 15:22:44,272] {subprocess.py:93} INFO - chr12: 2879549 Zeilen geschrieben in 246 Sekunden
+[2026-12-07T15:22:44.272+0100] {subprocess.py:93} INFO - chr12: 2879549 Zeilen geschrieben in 246 Sekunden
+[2026-12-07 15:22:44,272] {subprocess.py:93} INFO - 
+[2026-12-07T15:22:44.272+0100] {subprocess.py:93} INFO - 
+[2026-12-07 15:22:44,273] {subprocess.py:93} INFO - Kandidaten und Gruppen je Chromosom:
+[2026-12-07T15:22:44.273+0100] {subprocess.py:93} INFO - Kandidaten und Gruppen je Chromosom:
+[2026-12-07 15:22:44,273] {subprocess.py:93} INFO - +-----+--------------------------------------+-------+
+[2026-12-07T15:22:44.273+0100] {subprocess.py:93} INFO - +-----+--------------------------------------+-------+
+[2026-12-07 15:22:44,273] {subprocess.py:93} INFO - |chrom|gruppe                                |count  |
+[2026-12-07T15:22:44.273+0100] {subprocess.py:93} INFO - |chrom|gruppe                                |count  |
+[2026-12-07 15:22:44,273] {subprocess.py:93} INFO - +-----+--------------------------------------+-------+
+[2026-12-07T15:22:44.273+0100] {subprocess.py:93} INFO - +-----+--------------------------------------+-------+
+[2026-12-07 15:22:44,274] {subprocess.py:93} INFO - |chr12|archaisch_nicht_abgedeckt             |1135160|
+[2026-12-07T15:22:44.274+0100] {subprocess.py:93} INFO - |chr12|archaisch_nicht_abgedeckt             |1135160|
+[2026-12-07 15:22:44,274] {subprocess.py:93} INFO - |chr12|geteilt_Neandertaler_nicht_afrikanisch|6936   |
+[2026-12-07T15:22:44.274+0100] {subprocess.py:93} INFO - |chr12|geteilt_Neandertaler_nicht_afrikanisch|6936   |
+[2026-12-07 15:22:44,274] {subprocess.py:93} INFO - |chr12|geteilt_Neandertaler_sonst            |87374  |
+[2026-12-07T15:22:44.274+0100] {subprocess.py:93} INFO - |chr12|geteilt_Neandertaler_sonst            |87374  |
+[2026-12-07 15:22:44,274] {subprocess.py:93} INFO - |chr12|nur_Denisova_geteilt                  |17883  |
+[2026-12-07T15:22:44.274+0100] {subprocess.py:93} INFO - |chr12|nur_Denisova_geteilt                  |17883  |
+[2026-12-07 15:22:44,274] {subprocess.py:93} INFO - |chr12|nur_Mensch                            |1437709|
+[2026-12-07T15:22:44.274+0100] {subprocess.py:93} INFO - |chr12|nur_Mensch                            |1437709|
+[2026-12-07 15:22:44,275] {subprocess.py:93} INFO - |chr12|unklar_Ahnenzustand                   |194487 |
+[2026-12-07T15:22:44.275+0100] {subprocess.py:93} INFO - |chr12|unklar_Ahnenzustand                   |194487 |
+[2026-12-07 15:22:44,275] {subprocess.py:93} INFO - |chr4 |archaisch_nicht_abgedeckt             |1656189|
+[2026-12-07T15:22:44.275+0100] {subprocess.py:93} INFO - |chr4 |archaisch_nicht_abgedeckt             |1656189|
+[2026-12-07 15:22:44,275] {subprocess.py:93} INFO - |chr4 |geteilt_Neandertaler_nicht_afrikanisch|6267   |
+[2026-12-07T15:22:44.275+0100] {subprocess.py:93} INFO - |chr4 |geteilt_Neandertaler_nicht_afrikanisch|6267   |
+[2026-12-07 15:22:44,275] {subprocess.py:93} INFO - |chr4 |geteilt_Neandertaler_sonst            |149318 |
+[2026-12-07T15:22:44.275+0100] {subprocess.py:93} INFO - |chr4 |geteilt_Neandertaler_sonst            |149318 |
+[2026-12-07 15:22:44,275] {subprocess.py:93} INFO - |chr4 |nur_Denisova_geteilt                  |33223  |
+[2026-12-07T15:22:44.275+0100] {subprocess.py:93} INFO - |chr4 |nur_Denisova_geteilt                  |33223  |
+[2026-12-07 15:22:44,275] {subprocess.py:93} INFO - |chr4 |nur_Mensch                            |2190429|
+[2026-12-07T15:22:44.275+0100] {subprocess.py:93} INFO - |chr4 |nur_Mensch                            |2190429|
+[2026-12-07 15:22:44,275] {subprocess.py:93} INFO - |chr4 |unklar_Ahnenzustand                   |228677 |
+[2026-12-07T15:22:44.275+0100] {subprocess.py:93} INFO - |chr4 |unklar_Ahnenzustand                   |228677 |
+[2026-12-07 15:22:44,276] {subprocess.py:93} INFO - +-----+--------------------------------------+-------+
+[2026-12-07T15:22:44.276+0100] {subprocess.py:93} INFO - +-----+--------------------------------------+-------+
+[2026-12-07 15:22:44,276] {subprocess.py:93} INFO - 
+[2026-12-07T15:22:44.276+0100] {subprocess.py:93} INFO - 
+[2026-12-07 15:22:44,276] {subprocess.py:93} INFO - Zeilen gesamt: 7143652
+[2026-12-07T15:22:44.276+0100] {subprocess.py:93} INFO - Zeilen gesamt: 7143652
+[2026-12-07 15:22:44,894] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T15:22:44.894+0100] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T15:22:44.896+0100] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T15:22:44.911+0100] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=genom_pipeline, task_id=chromosomen_08, run_id=manual__2026-12-07T00:00:00+00:00, execution_date=20261207T000000, start_date=, end_date=20261207T142244
+[2026-12-07T15:22:44.918+0100] {dag.py:4175} INFO - [DAG TEST] end task task_id=chromosomen_08 map_index=-1
+[2026-12-07T15:22:44.928+0100] {dag.py:4161} INFO - [DAG TEST] starting task_id=scan_09 map_index=-1
+[2026-12-07T15:22:44.928+0100] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: genom_pipeline.scan_09 manual__2026-12-07T00:00:00+00:00 [scheduled]>
+[2026-12-07 15:22:44,945] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='scan_09' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T15:22:44.945+0100] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='scan_09' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T15:22:44.946+0100] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07 15:22:44,946] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T15:22:44.946+0100] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07 15:22:44,947] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "09_scan_pro_megabase.py"']
+[2026-12-07T15:22:44.947+0100] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "09_scan_pro_megabase.py"']
+[2026-12-07 15:22:44,954] {subprocess.py:86} INFO - Output:
+[2026-12-07T15:22:44.954+0100] {subprocess.py:86} INFO - Output:
+[2026-12-07 15:22:46,139] {subprocess.py:93} INFO - 26/12/07 15:22:46 WARN Utils: Your hostname, <Rechnername> resolves to a loopback address: 127.0.1.1; using <IP-Adresse> instead (on interface wlo1)
+[2026-12-07T15:22:46.139+0100] {subprocess.py:93} INFO - 26/12/07 15:22:46 WARN Utils: Your hostname, <Rechnername> resolves to a loopback address: 127.0.1.1; using <IP-Adresse> instead (on interface wlo1)
+[2026-12-07 15:22:46,140] {subprocess.py:93} INFO - 26/12/07 15:22:46 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+[2026-12-07T15:22:46.140+0100] {subprocess.py:93} INFO - 26/12/07 15:22:46 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+[2026-12-07 15:22:46,350] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-12-07T15:22:46.350+0100] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-12-07 15:22:46,351] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07T15:22:46.351+0100] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07 15:22:46,524] {subprocess.py:93} INFO - 26/12/07 15:22:46 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07T15:22:46.524+0100] {subprocess.py:93} INFO - 26/12/07 15:22:46 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07 15:22:53,224] {subprocess.py:93} INFO - 
+[Stage 1:>                                                          (0 + 4) / 5]
+[Stage 1:===================================>                       (3 + 2) / 5]
+[Stage 1:===============================================>           (4 + 1) / 5]
+                                                                                
+Gelesene Chromosomen: ['chr12', 'chr4']
+[2026-12-07T15:22:53.224+0100] {subprocess.py:93} INFO - 
+[Stage 1:>                                                          (0 + 4) / 5]
+[Stage 1:===================================>                       (3 + 2) / 5]
+[Stage 1:===============================================>           (4 + 1) / 5]
+                                                                                
+Gelesene Chromosomen: ['chr12', 'chr4']
+[2026-12-07 15:22:53,224] {subprocess.py:93} INFO - Fenster gesamt: 325
+[2026-12-07T15:22:53.224+0100] {subprocess.py:93} INFO - Fenster gesamt: 325
+[2026-12-07 15:22:53,224] {subprocess.py:93} INFO - SNVs gesamt: 7143652 | Kandidaten gesamt: 13203
+[2026-12-07T15:22:53.224+0100] {subprocess.py:93} INFO - SNVs gesamt: 7143652 | Kandidaten gesamt: 13203
+[2026-12-07 15:22:53,224] {subprocess.py:93} INFO - +--------+-------+----------+------------+---------+
+[2026-12-07T15:22:53.224+0100] {subprocess.py:93} INFO - +--------+-------+----------+------------+---------+
+[2026-12-07 15:22:53,224] {subprocess.py:93} INFO - |chrom_nr|fenster|kandidaten|mittel_je_mb|max_je_mb|
+[2026-12-07T15:22:53.224+0100] {subprocess.py:93} INFO - |chrom_nr|fenster|kandidaten|mittel_je_mb|max_je_mb|
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - +--------+-------+----------+------------+---------+
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - +--------+-------+----------+------------+---------+
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - |4       |191    |6267      |32.8        |255      |
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - |4       |191    |6267      |32.8        |255      |
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - |12      |134    |6936      |51.8        |300      |
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - |12      |134    |6936      |51.8        |300      |
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - +--------+-------+----------+------------+---------+
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - +--------+-------+----------+------------+---------+
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - 
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - 
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - +-----+---------+-----+------------+----------------------+
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - +-----+---------+-----+------------+----------------------+
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - |chrom|start_pos|n_snv|n_kandidaten|kandidaten_je_1000_snv|
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - |chrom|start_pos|n_snv|n_kandidaten|kandidaten_je_1000_snv|
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - +-----+---------+-----+------------+----------------------+
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - +-----+---------+-----+------------+----------------------+
+[2026-12-07 15:22:53,225] {subprocess.py:93} INFO - |chr12|130000000|27022|300         |11.1                  |
+[2026-12-07T15:22:53.225+0100] {subprocess.py:93} INFO - |chr12|130000000|27022|300         |11.1                  |
+[2026-12-07 15:22:53,226] {subprocess.py:93} INFO - |chr4 |37000000 |22649|255         |11.26                 |
+[2026-12-07T15:22:53.226+0100] {subprocess.py:93} INFO - |chr4 |37000000 |22649|255         |11.26                 |
+[2026-12-07 15:22:53,226] {subprocess.py:93} INFO - |chr4 |38000000 |22693|240         |10.58                 |
+[2026-12-07T15:22:53.226+0100] {subprocess.py:93} INFO - |chr4 |38000000 |22693|240         |10.58                 |
+[2026-12-07 15:22:53,226] {subprocess.py:93} INFO - |chr12|113000000|22509|236         |10.48                 |
+[2026-12-07T15:22:53.226+0100] {subprocess.py:93} INFO - |chr12|113000000|22509|236         |10.48                 |
+[2026-12-07 15:22:53,226] {subprocess.py:93} INFO - |chr4 |161000000|23590|229         |9.71                  |
+[2026-12-07T15:22:53.226+0100] {subprocess.py:93} INFO - |chr4 |161000000|23590|229         |9.71                  |
+[2026-12-07 15:22:53,226] {subprocess.py:93} INFO - |chr12|28000000 |20816|229         |11.0                  |
+[2026-12-07T15:22:53.226+0100] {subprocess.py:93} INFO - |chr12|28000000 |20816|229         |11.0                  |
+[2026-12-07 15:22:53,226] {subprocess.py:93} INFO - |chr4 |126000000|22130|227         |10.26                 |
+[2026-12-07T15:22:53.226+0100] {subprocess.py:93} INFO - |chr4 |126000000|22130|227         |10.26                 |
+[2026-12-07 15:22:53,226] {subprocess.py:93} INFO - |chr4 |127000000|19306|218         |11.29                 |
+[2026-12-07T15:22:53.226+0100] {subprocess.py:93} INFO - |chr4 |127000000|19306|218         |11.29                 |
+[2026-12-07 15:22:53,226] {subprocess.py:93} INFO - |chr12|52000000 |24635|215         |8.73                  |
+[2026-12-07T15:22:53.226+0100] {subprocess.py:93} INFO - |chr12|52000000 |24635|215         |8.73                  |
+[2026-12-07 15:22:53,227] {subprocess.py:93} INFO - |chr12|103000000|21239|214         |10.08                 |
+[2026-12-07T15:22:53.227+0100] {subprocess.py:93} INFO - |chr12|103000000|21239|214         |10.08                 |
+[2026-12-07 15:22:53,227] {subprocess.py:93} INFO - |chr4 |130000000|22855|205         |8.97                  |
+[2026-12-07T15:22:53.227+0100] {subprocess.py:93} INFO - |chr4 |130000000|22855|205         |8.97                  |
+[2026-12-07 15:22:53,227] {subprocess.py:93} INFO - |chr4 |120000000|21761|202         |9.28                  |
+[2026-12-07T15:22:53.227+0100] {subprocess.py:93} INFO - |chr4 |120000000|21761|202         |9.28                  |
+[2026-12-07 15:22:53,227] {subprocess.py:93} INFO - |chr12|95000000 |20829|198         |9.51                  |
+[2026-12-07T15:22:53.227+0100] {subprocess.py:93} INFO - |chr12|95000000 |20829|198         |9.51                  |
+[2026-12-07 15:22:53,227] {subprocess.py:93} INFO - |chr12|26000000 |20336|198         |9.74                  |
+[2026-12-07T15:22:53.227+0100] {subprocess.py:93} INFO - |chr12|26000000 |20336|198         |9.74                  |
+[2026-12-07 15:22:53,227] {subprocess.py:93} INFO - |chr4 |188000000|28531|197         |6.9                   |
+[2026-12-07T15:22:53.227+0100] {subprocess.py:93} INFO - |chr4 |188000000|28531|197         |6.9                   |
+[2026-12-07 15:22:53,227] {subprocess.py:93} INFO - +-----+---------+-----+------------+----------------------+
+[2026-12-07T15:22:53.227+0100] {subprocess.py:93} INFO - +-----+---------+-----+------------+----------------------+
+[2026-12-07 15:22:53,228] {subprocess.py:93} INFO - only showing top 15 rows
+[2026-12-07T15:22:53.228+0100] {subprocess.py:93} INFO - only showing top 15 rows
+[2026-12-07 15:22:53,228] {subprocess.py:93} INFO - 
+[2026-12-07T15:22:53.228+0100] {subprocess.py:93} INFO - 
+[2026-12-07 15:22:53,228] {subprocess.py:93} INFO - Gespeichert: <HOME>/genom_test_dag6/scan_1mb.parquet und <HOME>/genom_test_dag6/scan_1mb.csv
+[2026-12-07T15:22:53.228+0100] {subprocess.py:93} INFO - Gespeichert: <HOME>/genom_test_dag6/scan_1mb.parquet und <HOME>/genom_test_dag6/scan_1mb.csv
+[2026-12-07 15:22:53,729] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T15:22:53.729+0100] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T15:22:53.730+0100] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T15:22:53.741+0100] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=genom_pipeline, task_id=scan_09, run_id=manual__2026-12-07T00:00:00+00:00, execution_date=20261207T000000, start_date=, end_date=20261207T142253
+[2026-12-07T15:22:53.747+0100] {dag.py:4175} INFO - [DAG TEST] end task task_id=scan_09 map_index=-1
+[2026-12-07T15:22:53.758+0100] {dag.py:4161} INFO - [DAG TEST] starting task_id=kandidaten_pop_10 map_index=-1
+[2026-12-07T15:22:53.758+0100] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: genom_pipeline.kandidaten_pop_10 manual__2026-12-07T00:00:00+00:00 [scheduled]>
+[2026-12-07 15:22:53,773] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='kandidaten_pop_10' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T15:22:53.773+0100] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='kandidaten_pop_10' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T15:22:53.773+0100] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07 15:22:53,773] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T15:22:53.773+0100] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07 15:22:53,774] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "10_kandidaten_populationen.py"']
+[2026-12-07T15:22:53.774+0100] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "10_kandidaten_populationen.py"']
+[2026-12-07 15:22:53,781] {subprocess.py:86} INFO - Output:
+[2026-12-07T15:22:53.781+0100] {subprocess.py:86} INFO - Output:
+[2026-12-07 15:22:54,792] {subprocess.py:93} INFO - 26/12/07 15:22:54 WARN Utils: Your hostname, <Rechnername> resolves to a loopback address: 127.0.1.1; using <IP-Adresse> instead (on interface wlo1)
+[2026-12-07T15:22:54.792+0100] {subprocess.py:93} INFO - 26/12/07 15:22:54 WARN Utils: Your hostname, <Rechnername> resolves to a loopback address: 127.0.1.1; using <IP-Adresse> instead (on interface wlo1)
+[2026-12-07 15:22:54,793] {subprocess.py:93} INFO - 26/12/07 15:22:54 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+[2026-12-07T15:22:54.793+0100] {subprocess.py:93} INFO - 26/12/07 15:22:54 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+[2026-12-07 15:22:54,965] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-12-07T15:22:54.965+0100] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-12-07 15:22:54,965] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07T15:22:54.965+0100] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07 15:22:55,091] {subprocess.py:93} INFO - 26/12/07 15:22:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07T15:22:55.091+0100] {subprocess.py:93} INFO - 26/12/07 15:22:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07 15:22:55,874] {subprocess.py:93} INFO - [W::hts_idx_load3] The index file is older than the data file: <PROJEKT>/Datensätze/1000Genomes_GRCh38/1kGP_high_coverage_Illumina.chr4.filtered.SNV_INDEL_SV_phased_panel.vcf.gz.tbi
+[2026-12-07T15:22:55.874+0100] {subprocess.py:93} INFO - [W::hts_idx_load3] The index file is older than the data file: <PROJEKT>/Datensätze/1000Genomes_GRCh38/1kGP_high_coverage_Illumina.chr4.filtered.SNV_INDEL_SV_phased_panel.vcf.gz.tbi
+[2026-12-07 15:23:08,097] {subprocess.py:93} INFO - 
+[Stage 9:>                                                          (0 + 1) / 1]
+26/12/07 15:23:08 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[2026-12-07T15:23:08.097+0100] {subprocess.py:93} INFO - 
+[Stage 9:>                                                          (0 + 1) / 1]
+26/12/07 15:23:08 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[2026-12-07 15:23:08,097] {subprocess.py:93} INFO - 26/12/07 15:23:08 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[2026-12-07T15:23:08.097+0100] {subprocess.py:93} INFO - 26/12/07 15:23:08 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
+[2026-12-07 16:01:26,854] {subprocess.py:93} INFO - 
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 11:>                                                        (0 + 4) / 16]
+[Stage 11:==============>                                          (4 + 4) / 16]
+[Stage 11:============================>                            (8 + 4) / 16]
+[Stage 11:================================>                        (9 + 4) / 16]
+[Stage 11:==========================================>             (12 + 4) / 16]
+                                                                                
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 30:>                                                        (0 + 4) / 16]
+[Stage 30:==============>                                          (4 + 4) / 16]
+[Stage 30:============================>                            (8 + 4) / 16]
+[Stage 30:==========================================>             (12 + 4) / 16]
+                                                                                
+Chromosomen: [4, 12]
+[2026-12-07T16:01:26.854+0100] {subprocess.py:93} INFO - 
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 9:>                                                          (0 + 1) / 1]
+[Stage 11:>                                                        (0 + 4) / 16]
+[Stage 11:==============>                                          (4 + 4) / 16]
+[Stage 11:============================>                            (8 + 4) / 16]
+[Stage 11:================================>                        (9 + 4) / 16]
+[Stage 11:==========================================>             (12 + 4) / 16]
+                                                                                
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 28:>                                                         (0 + 1) / 1]
+[Stage 30:>                                                        (0 + 4) / 16]
+[Stage 30:==============>                                          (4 + 4) / 16]
+[Stage 30:============================>                            (8 + 4) / 16]
+[Stage 30:==========================================>             (12 + 4) / 16]
+                                                                                
+Chromosomen: [4, 12]
+[2026-12-07 16:01:26,854] {subprocess.py:93} INFO - Populationstabelle: <PROJEKT>/Datensätze/1000Genomes_GRCh38/20130606_g1k_3202_samples_ped_population.txt
+[2026-12-07T16:01:26.854+0100] {subprocess.py:93} INFO - Populationstabelle: <PROJEKT>/Datensätze/1000Genomes_GRCh38/20130606_g1k_3202_samples_ped_population.txt
+[2026-12-07 16:01:26,854] {subprocess.py:93} INFO - ['FamilyID', 'SampleID', 'FatherID', 'MotherID', 'Sex', 'Population', 'Superpopulation']
+[2026-12-07T16:01:26.854+0100] {subprocess.py:93} INFO - ['FamilyID', 'SampleID', 'FatherID', 'MotherID', 'Sex', 'Population', 'Superpopulation']
+[2026-12-07 16:01:26,854] {subprocess.py:93} INFO -   FamilyID SampleID FatherID MotherID Sex Population Superpopulation
+[2026-12-07T16:01:26.854+0100] {subprocess.py:93} INFO -   FamilyID SampleID FatherID MotherID Sex Population Superpopulation
+[2026-12-07 16:01:26,855] {subprocess.py:93} INFO - 0  HG00096  HG00096        0        0   1        GBR             EUR
+[2026-12-07T16:01:26.855+0100] {subprocess.py:93} INFO - 0  HG00096  HG00096        0        0   1        GBR             EUR
+[2026-12-07 16:01:26,855] {subprocess.py:93} INFO - 1  HG00097  HG00097        0        0   2        GBR             EUR
+[2026-12-07T16:01:26.855+0100] {subprocess.py:93} INFO - 1  HG00097  HG00097        0        0   2        GBR             EUR
+[2026-12-07 16:01:26,855] {subprocess.py:93} INFO - 2  HG00099  HG00099        0        0   2        GBR             EUR
+[2026-12-07T16:01:26.855+0100] {subprocess.py:93} INFO - 2  HG00099  HG00099        0        0   2        GBR             EUR
+[2026-12-07 16:01:26,855] {subprocess.py:93} INFO - Personen gesamt: 3202 | Gruender: 2590
+[2026-12-07T16:01:26.855+0100] {subprocess.py:93} INFO - Personen gesamt: 3202 | Gruender: 2590
+[2026-12-07 16:01:26,855] {subprocess.py:93} INFO - Personen im VCF: 3202
+[2026-12-07T16:01:26.855+0100] {subprocess.py:93} INFO - Personen im VCF: 3202
+[2026-12-07 16:01:26,855] {subprocess.py:93} INFO - Ohne Treffer in der Tabelle: 0 | verwendete Personen: 2590
+[2026-12-07T16:01:26.855+0100] {subprocess.py:93} INFO - Ohne Treffer in der Tabelle: 0 | verwendete Personen: 2590
+[2026-12-07 16:01:26,855] {subprocess.py:93} INFO - superpop
+[2026-12-07T16:01:26.855+0100] {subprocess.py:93} INFO - superpop
+[2026-12-07 16:01:26,855] {subprocess.py:93} INFO - AFR    686
+[2026-12-07T16:01:26.855+0100] {subprocess.py:93} INFO - AFR    686
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - AMR    353
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - AMR    353
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - EAS    512
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - EAS    512
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - EUR    525
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - EUR    525
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - SAS    514
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - SAS    514
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - dtype: int64
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - dtype: int64
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - chr4: Kandidaten 6267, davon mit eindeutiger Ahnenbase 6267
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - chr4: Kandidaten 6267, davon mit eindeutiger Ahnenbase 6267
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - chr4: 162942 Zeilen geschrieben
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - chr4: 162942 Zeilen geschrieben
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - chr4: 1370 Sekunden
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - chr4: 1370 Sekunden
+[2026-12-07 16:01:26,856] {subprocess.py:93} INFO - chr12: Kandidaten 6936, davon mit eindeutiger Ahnenbase 6936
+[2026-12-07T16:01:26.856+0100] {subprocess.py:93} INFO - chr12: Kandidaten 6936, davon mit eindeutiger Ahnenbase 6936
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - chr12: 180336 Zeilen geschrieben
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - chr12: 180336 Zeilen geschrieben
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - chr12: 937 Sekunden
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - chr12: 937 Sekunden
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - Fehlgeschlagen: []
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - Fehlgeschlagen: []
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - +--------+---+----------+----------+
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - +--------+---+----------+----------+
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - |superpop|pop|kandidaten|mittel_daf|
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - |superpop|pop|kandidaten|mittel_daf|
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - +--------+---+----------+----------+
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - +--------+---+----------+----------+
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - |AFR     |ASW|13203     |0.027     |
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - |AFR     |ASW|13203     |0.027     |
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - |AFR     |ACB|13203     |0.0135    |
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - |AFR     |ACB|13203     |0.0135    |
+[2026-12-07 16:01:26,857] {subprocess.py:93} INFO - |AFR     |LWK|13203     |0.0059    |
+[2026-12-07T16:01:26.857+0100] {subprocess.py:93} INFO - |AFR     |LWK|13203     |0.0059    |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |AFR     |GWD|13203     |0.0043    |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |AFR     |GWD|13203     |0.0043    |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |AFR     |MSL|13203     |0.003     |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |AFR     |MSL|13203     |0.003     |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |AFR     |ESN|13203     |0.0024    |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |AFR     |ESN|13203     |0.0024    |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |AFR     |YRI|13203     |0.0023    |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |AFR     |YRI|13203     |0.0023    |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |AMR     |PEL|13203     |0.1139    |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |AMR     |PEL|13203     |0.1139    |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |AMR     |MXL|13203     |0.1123    |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |AMR     |MXL|13203     |0.1123    |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |AMR     |CLM|13203     |0.0997    |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |AMR     |CLM|13203     |0.0997    |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |AMR     |PUR|13203     |0.0879    |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |AMR     |PUR|13203     |0.0879    |
+[2026-12-07 16:01:26,858] {subprocess.py:93} INFO - |EAS     |CHB|13203     |0.1244    |
+[2026-12-07T16:01:26.858+0100] {subprocess.py:93} INFO - |EAS     |CHB|13203     |0.1244    |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EAS     |CHS|13203     |0.1239    |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EAS     |CHS|13203     |0.1239    |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EAS     |KHV|13203     |0.1218    |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EAS     |KHV|13203     |0.1218    |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EAS     |JPT|13203     |0.1204    |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EAS     |JPT|13203     |0.1204    |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EAS     |CDX|13203     |0.12      |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EAS     |CDX|13203     |0.12      |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EUR     |CEU|13203     |0.1015    |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EUR     |CEU|13203     |0.1015    |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EUR     |TSI|13203     |0.1008    |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EUR     |TSI|13203     |0.1008    |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EUR     |FIN|13203     |0.0998    |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EUR     |FIN|13203     |0.0998    |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EUR     |GBR|13203     |0.0994    |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EUR     |GBR|13203     |0.0994    |
+[2026-12-07 16:01:26,859] {subprocess.py:93} INFO - |EUR     |IBS|13203     |0.0993    |
+[2026-12-07T16:01:26.859+0100] {subprocess.py:93} INFO - |EUR     |IBS|13203     |0.0993    |
+[2026-12-07 16:01:26,860] {subprocess.py:93} INFO - |SAS     |BEB|13203     |0.0905    |
+[2026-12-07T16:01:26.860+0100] {subprocess.py:93} INFO - |SAS     |BEB|13203     |0.0905    |
+[2026-12-07 16:01:26,860] {subprocess.py:93} INFO - |SAS     |GIH|13203     |0.0867    |
+[2026-12-07T16:01:26.860+0100] {subprocess.py:93} INFO - |SAS     |GIH|13203     |0.0867    |
+[2026-12-07 16:01:26,860] {subprocess.py:93} INFO - |SAS     |ITU|13203     |0.0866    |
+[2026-12-07T16:01:26.860+0100] {subprocess.py:93} INFO - |SAS     |ITU|13203     |0.0866    |
+[2026-12-07 16:01:26,860] {subprocess.py:93} INFO - |SAS     |PJL|13203     |0.0854    |
+[2026-12-07T16:01:26.860+0100] {subprocess.py:93} INFO - |SAS     |PJL|13203     |0.0854    |
+[2026-12-07 16:01:26,860] {subprocess.py:93} INFO - |SAS     |STU|13203     |0.0834    |
+[2026-12-07T16:01:26.860+0100] {subprocess.py:93} INFO - |SAS     |STU|13203     |0.0834    |
+[2026-12-07 16:01:26,860] {subprocess.py:93} INFO - +--------+---+----------+----------+
+[2026-12-07T16:01:26.860+0100] {subprocess.py:93} INFO - +--------+---+----------+----------+
+[2026-12-07 16:01:26,860] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:26.860+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:26,860] {subprocess.py:93} INFO - Gespeichert: <HOME>/genom_test_dag6/kandidaten_pop_mittel.csv
+[2026-12-07T16:01:26.860+0100] {subprocess.py:93} INFO - Gespeichert: <HOME>/genom_test_dag6/kandidaten_pop_mittel.csv
+[2026-12-07 16:01:26,861] {subprocess.py:93} INFO - +--------+----------+----------+
+[2026-12-07T16:01:26.861+0100] {subprocess.py:93} INFO - +--------+----------+----------+
+[2026-12-07 16:01:26,861] {subprocess.py:93} INFO - |superpop|kandidaten|mittel_daf|
+[2026-12-07T16:01:26.861+0100] {subprocess.py:93} INFO - |superpop|kandidaten|mittel_daf|
+[2026-12-07 16:01:26,861] {subprocess.py:93} INFO - +--------+----------+----------+
+[2026-12-07T16:01:26.861+0100] {subprocess.py:93} INFO - +--------+----------+----------+
+[2026-12-07 16:01:26,861] {subprocess.py:93} INFO - |     AFR|        51|     0.014|
+[2026-12-07T16:01:26.861+0100] {subprocess.py:93} INFO - |     AFR|        51|     0.014|
+[2026-12-07 16:01:26,861] {subprocess.py:93} INFO - |     AMR|        51|     0.209|
+[2026-12-07T16:01:26.861+0100] {subprocess.py:93} INFO - |     AMR|        51|     0.209|
+[2026-12-07 16:01:26,861] {subprocess.py:93} INFO - |     EAS|        51|     0.191|
+[2026-12-07T16:01:26.861+0100] {subprocess.py:93} INFO - |     EAS|        51|     0.191|
+[2026-12-07 16:01:26,861] {subprocess.py:93} INFO - |     EUR|        51|     0.347|
+[2026-12-07T16:01:26.861+0100] {subprocess.py:93} INFO - |     EUR|        51|     0.347|
+[2026-12-07 16:01:26,861] {subprocess.py:93} INFO - |     SAS|        51|     0.255|
+[2026-12-07T16:01:26.861+0100] {subprocess.py:93} INFO - |     SAS|        51|     0.255|
+[2026-12-07 16:01:26,862] {subprocess.py:93} INFO - +--------+----------+----------+
+[2026-12-07T16:01:26.862+0100] {subprocess.py:93} INFO - +--------+----------+----------+
+[2026-12-07 16:01:26,862] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:26.862+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:27,443] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:27.443+0100] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:27.443+0100] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T16:01:27.457+0100] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=genom_pipeline, task_id=kandidaten_pop_10, run_id=manual__2026-12-07T00:00:00+00:00, execution_date=20261207T000000, start_date=, end_date=20261207T150127
+[2026-12-07T16:01:27.463+0100] {dag.py:4175} INFO - [DAG TEST] end task task_id=kandidaten_pop_10 map_index=-1
+[2026-12-07T16:01:27.471+0100] {dag.py:4161} INFO - [DAG TEST] starting task_id=export_11 map_index=-1
+[2026-12-07T16:01:27.471+0100] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: genom_pipeline.export_11 manual__2026-12-07T00:00:00+00:00 [scheduled]>
+[2026-12-07 16:01:27,486] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='export_11' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T16:01:27.486+0100] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='export_11' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T16:01:27.486+0100] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07 16:01:27,486] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T16:01:27.486+0100] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07 16:01:27,487] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "11_export_fuer_datenbanken.py"']
+[2026-12-07T16:01:27.487+0100] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "11_export_fuer_datenbanken.py"']
+[2026-12-07 16:01:27,494] {subprocess.py:86} INFO - Output:
+[2026-12-07T16:01:27.494+0100] {subprocess.py:86} INFO - Output:
+[2026-12-07 16:01:28,304] {subprocess.py:93} INFO - 26/12/07 16:01:28 WARN Utils: Your hostname, <Rechnername> resolves to a loopback address: 127.0.1.1; using <IP-Adresse> instead (on interface wlo1)
+[2026-12-07T16:01:28.304+0100] {subprocess.py:93} INFO - 26/12/07 16:01:28 WARN Utils: Your hostname, <Rechnername> resolves to a loopback address: 127.0.1.1; using <IP-Adresse> instead (on interface wlo1)
+[2026-12-07 16:01:28,305] {subprocess.py:93} INFO - 26/12/07 16:01:28 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+[2026-12-07T16:01:28.305+0100] {subprocess.py:93} INFO - 26/12/07 16:01:28 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+[2026-12-07 16:01:28,481] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-12-07T16:01:28.481+0100] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-12-07 16:01:28,482] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07T16:01:28.482+0100] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-12-07 16:01:28,588] {subprocess.py:93} INFO - 26/12/07 16:01:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07T16:01:28.588+0100] {subprocess.py:93} INFO - 26/12/07 16:01:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-07 16:01:31,847] {subprocess.py:93} INFO - 26/12/07 16:01:31 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-12-07T16:01:31.847+0100] {subprocess.py:93} INFO - 26/12/07 16:01:31 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-12-07 16:01:36,709] {subprocess.py:93} INFO - 
+[Stage 4:>                                                          (0 + 4) / 5]
+[Stage 4:===============================================>           (4 + 1) / 5]
+                                                                                
+[Stage 5:===============================================>           (4 + 1) / 5]
+                                                                                
+Chromosomen mit fertigem Parquet: 2
+[2026-12-07T16:01:36.709+0100] {subprocess.py:93} INFO - 
+[Stage 4:>                                                          (0 + 4) / 5]
+[Stage 4:===============================================>           (4 + 1) / 5]
+                                                                                
+[Stage 5:===============================================>           (4 + 1) / 5]
+                                                                                
+Chromosomen mit fertigem Parquet: 2
+[2026-12-07 16:01:36,709] {subprocess.py:93} INFO - Spalten: ['pos', 'ref', 'alt', 'id', 'anc', 'abgeleitet_ist', 'af_alle', 'af_afr', 'af_amr', 'af_eas', 'af_eur', 'af_sas', 'daf_afr', 'daf_amr', 'daf_eas', 'daf_eur', 'daf_sas', 'daf_nichtafr', 'altai', 'vindija', 'denisova', 'chagyrskaya', 'n_abgedeckt', 'gruppe', 'chrom', 'chrom_nr']
+[2026-12-07T16:01:36.709+0100] {subprocess.py:93} INFO - Spalten: ['pos', 'ref', 'alt', 'id', 'anc', 'abgeleitet_ist', 'af_alle', 'af_afr', 'af_amr', 'af_eas', 'af_eur', 'af_sas', 'daf_afr', 'daf_amr', 'daf_eas', 'daf_eur', 'daf_sas', 'daf_nichtafr', 'altai', 'vindija', 'denisova', 'chagyrskaya', 'n_abgedeckt', 'gruppe', 'chrom', 'chrom_nr']
+[2026-12-07 16:01:36,709] {subprocess.py:93} INFO - Kandidaten: 13203 (erwartet 88632)
+[2026-12-07T16:01:36.709+0100] {subprocess.py:93} INFO - Kandidaten: 13203 (erwartet 88632)
+[2026-12-07 16:01:36,709] {subprocess.py:93} INFO - Chromosomen mit Populationsdaten: 2
+[2026-12-07T16:01:36.709+0100] {subprocess.py:93} INFO - Chromosomen mit Populationsdaten: 2
+[2026-12-07 16:01:36,709] {subprocess.py:93} INFO - Haeufigkeiten: 343278 (erwartet 2304432)
+[2026-12-07T16:01:36.709+0100] {subprocess.py:93} INFO - Haeufigkeiten: 343278 (erwartet 2304432)
+[2026-12-07 16:01:36,709] {subprocess.py:93} INFO - Geschrieben nach: <HOME>/genom_test_dag6/export
+[2026-12-07T16:01:36.709+0100] {subprocess.py:93} INFO - Geschrieben nach: <HOME>/genom_test_dag6/export
+[2026-12-07 16:01:37,238] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:37.238+0100] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:37.239+0100] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T16:01:37.279+0100] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=genom_pipeline, task_id=export_11, run_id=manual__2026-12-07T00:00:00+00:00, execution_date=20261207T000000, start_date=, end_date=20261207T150137
+[2026-12-07T16:01:37.286+0100] {dag.py:4175} INFO - [DAG TEST] end task task_id=export_11 map_index=-1
+[2026-12-07T16:01:37.297+0100] {dag.py:4161} INFO - [DAG TEST] starting task_id=postgres_12 map_index=-1
+[2026-12-07T16:01:37.297+0100] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: genom_pipeline.postgres_12 manual__2026-12-07T00:00:00+00:00 [scheduled]>
+[2026-12-07 16:01:37,316] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='postgres_12' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T16:01:37.316+0100] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='postgres_12' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T16:01:37.317+0100] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07 16:01:37,317] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T16:01:37.317+0100] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07 16:01:37,317] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "12_postgres_genom.py"']
+[2026-12-07T16:01:37.317+0100] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "12_postgres_genom.py"']
+[2026-12-07 16:01:37,324] {subprocess.py:86} INFO - Output:
+[2026-12-07T16:01:37.324+0100] {subprocess.py:86} INFO - Output:
+[2026-12-07 16:01:39,848] {subprocess.py:93} INFO - Datenbank angelegt: genom
+[2026-12-07T16:01:39.848+0100] {subprocess.py:93} INFO - Datenbank angelegt: genom
+[2026-12-07 16:01:39,848] {subprocess.py:93} INFO - Stammdaten geladen: regionen, gene, populationen
+[2026-12-07T16:01:39.848+0100] {subprocess.py:93} INFO - Stammdaten geladen: regionen, gene, populationen
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - kandidaten geladen: 13203
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - kandidaten geladen: 13203
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO -   haeufigkeiten: 343278
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO -   haeufigkeiten: 343278
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - scan_1mb geladen: 325
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - scan_1mb geladen: 325
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - Schluessel und Indizes angelegt
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - Schluessel und Indizes angelegt
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - kandidaten      13203 (erwartet 88632)
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - kandidaten      13203 (erwartet 88632)
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - haeufigkeiten   343278 (erwartet 2304432)
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - haeufigkeiten   343278 (erwartet 2304432)
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - scan_1mb        325 (erwartet 2777)
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - scan_1mb        325 (erwartet 2777)
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - regionen        3
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - regionen        3
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - gene            7 (erwartet 7)
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - gene            7 (erwartet 7)
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - populationen    26 (erwartet 26)
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - populationen    26 (erwartet 26)
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - 1) Kandidaten je Gen (JOIN ueber Position; STAT2 zeigt den negativen Befund)
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - 1) Kandidaten je Gen (JOIN ueber Position; STAT2 zeigt den negativen Befund)
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO -   gen region chrom  kandidaten
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO -   gen region chrom  kandidaten
+[2026-12-07 16:01:39,849] {subprocess.py:93} INFO -  OAS1    OAS chr12          31
+[2026-12-07T16:01:39.849+0100] {subprocess.py:93} INFO -  OAS1    OAS chr12          31
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -  OAS2    OAS chr12           7
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -  OAS2    OAS chr12           7
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -  OAS3    OAS chr12           9
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -  OAS3    OAS chr12           9
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO - STAT2  STAT2 chr12           0
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO - STAT2  STAT2 chr12           0
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -  TLR1    TLR  chr4          11
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -  TLR1    TLR  chr4          11
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO - TLR10    TLR  chr4           6
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO - TLR10    TLR  chr4           6
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -  TLR6    TLR  chr4           7
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -  TLR6    TLR  chr4           7
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO - 2) Mittlere Haeufigkeit der abgeleiteten Base je Region und Superpopulation (Mittel ueber Populationen)
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO - 2) Mittlere Haeufigkeit der abgeleiteten Base je Region und Superpopulation (Mittel ueber Populationen)
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO - region superpop  kandidaten  mittel_daf
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO - region superpop  kandidaten  mittel_daf
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -    OAS      AFR          51       0.014
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -    OAS      AFR          51       0.014
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -    OAS      AMR          51       0.209
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -    OAS      AMR          51       0.209
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -    OAS      EAS          51       0.191
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -    OAS      EAS          51       0.191
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -    OAS      EUR          51       0.347
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -    OAS      EUR          51       0.347
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -    OAS      SAS          51       0.255
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -    OAS      SAS          51       0.255
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -    TLR      AFR          30       0.015
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -    TLR      AFR          30       0.015
+[2026-12-07 16:01:39,850] {subprocess.py:93} INFO -    TLR      AMR          30       0.140
+[2026-12-07T16:01:39.850+0100] {subprocess.py:93} INFO -    TLR      AMR          30       0.140
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO -    TLR      EAS          30       0.351
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO -    TLR      EAS          30       0.351
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO -    TLR      EUR          30       0.216
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO -    TLR      EUR          30       0.216
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO -    TLR      SAS          30       0.167
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO -    TLR      SAS          30       0.167
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - 3) Kandidaten je Chromosom mit Rang (Window Function)
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - 3) Kandidaten je Chromosom mit Rang (Window Function)
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - chrom  kandidaten     snv  je_1000_snv  rang
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - chrom  kandidaten     snv  je_1000_snv  rang
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO -  chr4        6267 4264103         1.47     2
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO -  chr4        6267 4264103         1.47     2
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - chr12        6936 2879549         2.41     1
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - chr12        6936 2879549         2.41     1
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - 4) Top 10 Megabase-Fenster nach Kandidatenzahl
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - 4) Top 10 Megabase-Fenster nach Kandidatenzahl
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - chrom  start_pos  ende_pos  n_snv  n_kandidaten  kandidaten_je_1000_snv
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - chrom  start_pos  ende_pos  n_snv  n_kandidaten  kandidaten_je_1000_snv
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO - chr12  130000000 131000000  27022           300                   11.10
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO - chr12  130000000 131000000  27022           300                   11.10
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO -  chr4   37000000  38000000  22649           255                   11.26
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO -  chr4   37000000  38000000  22649           255                   11.26
+[2026-12-07 16:01:39,851] {subprocess.py:93} INFO -  chr4   38000000  39000000  22693           240                   10.58
+[2026-12-07T16:01:39.851+0100] {subprocess.py:93} INFO -  chr4   38000000  39000000  22693           240                   10.58
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - chr12  113000000 114000000  22509           236                   10.48
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - chr12  113000000 114000000  22509           236                   10.48
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO -  chr4  161000000 162000000  23590           229                    9.71
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO -  chr4  161000000 162000000  23590           229                    9.71
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - chr12   28000000  29000000  20816           229                   11.00
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - chr12   28000000  29000000  20816           229                   11.00
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO -  chr4  126000000 127000000  22130           227                   10.26
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO -  chr4  126000000 127000000  22130           227                   10.26
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO -  chr4  127000000 128000000  19306           218                   11.29
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO -  chr4  127000000 128000000  19306           218                   11.29
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - chr12   52000000  53000000  24635           215                    8.73
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - chr12   52000000  53000000  24635           215                    8.73
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - chr12  103000000 104000000  21239           214                   10.08
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - chr12  103000000 104000000  21239           214                   10.08
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - 5) Top 10 Kandidaten nach mittlerer Haeufigkeit bei Nicht-Afrikanern (View, mit Gen falls vorhanden)
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - 5) Top 10 Kandidaten nach mittlerer Haeufigkeit bei Nicht-Afrikanern (View, mit Gen falls vorhanden)
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - chrom       pos ref alt  gen  mittel_afr  mittel_nichtafr altai vindija denisova chagyrskaya
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - chrom       pos ref alt  gen  mittel_afr  mittel_nichtafr altai vindija denisova chagyrskaya
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO -  chr4   6255461   C   T None       0.031            0.598   1/1     1/1      1/1         1/1
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO -  chr4   6255461   C   T None       0.031            0.598   1/1     1/1      1/1         1/1
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO -  chr4   5862563   C   T None       0.024            0.572   1/1     1/1      0/0         1/1
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO -  chr4   5862563   C   T None       0.024            0.572   1/1     1/1      0/0         1/1
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO -  chr4  73845409   C   T None       0.029            0.543   1/1     1/1      0/0         1/1
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO -  chr4  73845409   C   T None       0.029            0.543   1/1     1/1      0/0         1/1
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO -  chr4  29029250   G   T None       0.030            0.491   0/0     0/0      0/0         0/0
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO -  chr4  29029250   G   T None       0.030            0.491   0/0     0/0      0/0         0/0
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO - chr12  20445628   A   G None       0.031            0.479   1/1     1/1      1/1         1/1
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO - chr12  20445628   A   G None       0.031            0.479   1/1     1/1      1/1         1/1
+[2026-12-07 16:01:39,852] {subprocess.py:93} INFO -  chr4 121761094   G   T None       0.031            0.444   1/1     1/1      1/1         1/1
+[2026-12-07T16:01:39.852+0100] {subprocess.py:93} INFO -  chr4 121761094   G   T None       0.031            0.444   1/1     1/1      1/1         1/1
+[2026-12-07 16:01:39,853] {subprocess.py:93} INFO -  chr4 154437535   C   A None       0.029            0.442   0/0     0/0      0/0         1/1
+[2026-12-07T16:01:39.853+0100] {subprocess.py:93} INFO -  chr4 154437535   C   A None       0.029            0.442   0/0     0/0      0/0         1/1
+[2026-12-07 16:01:39,853] {subprocess.py:93} INFO - chr12  52538808   G   T None       0.035            0.438   0/1     1/1      1/1         1/1
+[2026-12-07T16:01:39.853+0100] {subprocess.py:93} INFO - chr12  52538808   G   T None       0.035            0.438   0/1     1/1      1/1         1/1
+[2026-12-07 16:01:39,853] {subprocess.py:93} INFO - chr12  52538902   G   C None       0.035            0.438   0/1     1/1      1/1         1/1
+[2026-12-07T16:01:39.853+0100] {subprocess.py:93} INFO - chr12  52538902   G   C None       0.035            0.438   0/1     1/1      1/1         1/1
+[2026-12-07 16:01:39,853] {subprocess.py:93} INFO -  chr4 121762468   C   T None       0.031            0.436   1/1     1/1      1/1         1/1
+[2026-12-07T16:01:39.853+0100] {subprocess.py:93} INFO -  chr4 121762468   C   T None       0.031            0.436   1/1     1/1      1/1         1/1
+[2026-12-07 16:01:39,940] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:39.940+0100] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:39.940+0100] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T16:01:39.948+0100] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=genom_pipeline, task_id=postgres_12, run_id=manual__2026-12-07T00:00:00+00:00, execution_date=20261207T000000, start_date=, end_date=20261207T150139
+[2026-12-07T16:01:39.953+0100] {dag.py:4175} INFO - [DAG TEST] end task task_id=postgres_12 map_index=-1
+[2026-12-07T16:01:39.961+0100] {dag.py:4161} INFO - [DAG TEST] starting task_id=mongodb_13 map_index=-1
+[2026-12-07T16:01:39.961+0100] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: genom_pipeline.mongodb_13 manual__2026-12-07T00:00:00+00:00 [scheduled]>
+[2026-12-07 16:01:39,976] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='mongodb_13' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T16:01:39.976+0100] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='mongodb_13' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T16:01:39.977+0100] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07 16:01:39,977] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T16:01:39.977+0100] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07 16:01:39,977] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "13_mongodb_genom.py"']
+[2026-12-07T16:01:39.977+0100] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "13_mongodb_genom.py"']
+[2026-12-07 16:01:39,985] {subprocess.py:86} INFO - Output:
+[2026-12-07T16:01:39.985+0100] {subprocess.py:86} INFO - Output:
+[2026-12-07 16:01:41,592] {subprocess.py:93} INFO - Gelesen: Kandidaten 13203 | Haeufigkeiten 343278
+[2026-12-07T16:01:41.592+0100] {subprocess.py:93} INFO - Gelesen: Kandidaten 13203 | Haeufigkeiten 343278
+[2026-12-07 16:01:41,592] {subprocess.py:93} INFO -   eingefuegt: 5000
+[2026-12-07T16:01:41.592+0100] {subprocess.py:93} INFO -   eingefuegt: 5000
+[2026-12-07 16:01:41,592] {subprocess.py:93} INFO -   eingefuegt: 10000
+[2026-12-07T16:01:41.592+0100] {subprocess.py:93} INFO -   eingefuegt: 10000
+[2026-12-07 16:01:41,592] {subprocess.py:93} INFO - Dokumente eingefuegt: 13203 (erwartet 88632)
+[2026-12-07T16:01:41.592+0100] {subprocess.py:93} INFO - Dokumente eingefuegt: 13203 (erwartet 88632)
+[2026-12-07 16:01:41,592] {subprocess.py:93} INFO - Indizes: ['_id_', 'chrom_1_pos_1', 'gen_1', 'region_1']
+[2026-12-07T16:01:41.592+0100] {subprocess.py:93} INFO - Indizes: ['_id_', 'chrom_1_pos_1', 'gen_1', 'region_1']
+[2026-12-07 16:01:41,592] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:41.592+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:41,592] {subprocess.py:93} INFO - Beispieldokument (Haeufigkeitsliste auf 2 Eintraege gekuerzt):
+[2026-12-07T16:01:41.592+0100] {subprocess.py:93} INFO - Beispieldokument (Haeufigkeitsliste auf 2 Eintraege gekuerzt):
+[2026-12-07 16:01:41,592] {subprocess.py:93} INFO -   _id: chr12:112907362:A:C
+[2026-12-07T16:01:41.592+0100] {subprocess.py:93} INFO -   _id: chr12:112907362:A:C
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   chrom: chr12
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   chrom: chr12
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   chrom_nr: 12
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   chrom_nr: 12
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   pos: 112907362
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   pos: 112907362
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   ref: A
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   ref: A
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   alt: C
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   alt: C
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   rsid_oder_id: 12:112907362:A:C
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   rsid_oder_id: 12:112907362:A:C
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   ahnenzustand: C
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   ahnenzustand: C
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   abgeleitet_ist: ref
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   abgeleitet_ist: ref
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   gen: OAS1
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   gen: OAS1
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   region: OAS
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   region: OAS
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   af: {'alle': 0.889756, 'afr': 0.993192, 'amr': 0.841499, 'eas': 0.993056, 'eur': 0.803181, 'sas': 0.762781}
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   af: {'alle': 0.889756, 'afr': 0.993192, 'amr': 0.841499, 'eas': 0.993056, 'eur': 0.803181, 'sas': 0.762781}
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   daf: {'afr': 0.006808, 'amr': 0.158501, 'eas': 0.0069439999999999, 'eur': 0.1968189999999999, 'sas': 0.2372189999999999, 'nichtafr': 0.1498707499999999}
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   daf: {'afr': 0.006808, 'amr': 0.158501, 'eas': 0.0069439999999999, 'eur': 0.1968189999999999, 'sas': 0.2372189999999999, 'nichtafr': 0.1498707499999999}
+[2026-12-07 16:01:41,593] {subprocess.py:93} INFO -   archaisch_genotyp: {'altai': '0/0', 'vindija': '0/0', 'denisova': '1/1', 'chagyrskaya': '0/0'}
+[2026-12-07T16:01:41.593+0100] {subprocess.py:93} INFO -   archaisch_genotyp: {'altai': '0/0', 'vindija': '0/0', 'denisova': '1/1', 'chagyrskaya': '0/0'}
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO -   archaisch_abgeleitet: {'altai': 2, 'vindija': 2, 'denisova': 0, 'chagyrskaya': 2}
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO -   archaisch_abgeleitet: {'altai': 2, 'vindija': 2, 'denisova': 0, 'chagyrskaya': 2}
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO -   n_abgedeckt: 4
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO -   n_abgedeckt: 4
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO -   haeufigkeiten: [{'pop': 'ACB', 'superpop': 'AFR', 'n_abg': 7, 'n_all': 192, 'daf': 0.0365}, {'pop': 'ASW', 'superpop': 'AFR', 'n_abg': 2, 'n_all': 122, 'daf': 0.0164}]
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO -   haeufigkeiten: [{'pop': 'ACB', 'superpop': 'AFR', 'n_abg': 7, 'n_all': 192, 'daf': 0.0365}, {'pop': 'ASW', 'superpop': 'AFR', 'n_abg': 2, 'n_all': 122, 'daf': 0.0164}]
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO - 1) Mittlere Haeufigkeit je Region und Superpopulation (Gegenprobe zu PostgreSQL Abfrage 2)
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO - 1) Mittlere Haeufigkeit je Region und Superpopulation (Gegenprobe zu PostgreSQL Abfrage 2)
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO - region superpop  kandidaten  mittel_daf
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO - region superpop  kandidaten  mittel_daf
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO -    OAS      AFR          51       0.014
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO -    OAS      AFR          51       0.014
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO -    OAS      AMR          51       0.209
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO -    OAS      AMR          51       0.209
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO -    OAS      EAS          51       0.191
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO -    OAS      EAS          51       0.191
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO -    OAS      EUR          51       0.347
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO -    OAS      EUR          51       0.347
+[2026-12-07 16:01:41,594] {subprocess.py:93} INFO -    OAS      SAS          51       0.255
+[2026-12-07T16:01:41.594+0100] {subprocess.py:93} INFO -    OAS      SAS          51       0.255
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO -    TLR      AFR          30       0.015
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO -    TLR      AFR          30       0.015
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO -    TLR      AMR          30       0.140
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO -    TLR      AMR          30       0.140
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO -    TLR      EAS          30       0.351
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO -    TLR      EAS          30       0.351
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO -    TLR      EUR          30       0.216
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO -    TLR      EUR          30       0.216
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO -    TLR      SAS          30       0.167
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO -    TLR      SAS          30       0.167
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO - 2) Kandidaten je Chromosom
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO - 2) Kandidaten je Chromosom
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO -  kandidaten chrom
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO -  kandidaten chrom
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO -        6267  chr4
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO -        6267  chr4
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO -        6936 chr12
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO -        6936 chr12
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:41,595] {subprocess.py:93} INFO - 3) Top 10 Kandidaten nach mittlerer Haeufigkeit bei Nicht-Afrikanern (Mittel ueber Populationen)
+[2026-12-07T16:01:41.595+0100] {subprocess.py:93} INFO - 3) Top 10 Kandidaten nach mittlerer Haeufigkeit bei Nicht-Afrikanern (Mittel ueber Populationen)
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO -                _id  gen                                        archaisch_abgeleitet  mittel_afr  mittel_nichtafr
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO -                _id  gen                                        archaisch_abgeleitet  mittel_afr  mittel_nichtafr
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO -   chr4:6255461:C:T None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.031            0.598
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO -   chr4:6255461:C:T None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.031            0.598
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO -   chr4:5862563:C:T None {'altai': 2, 'vindija': 2, 'denisova': 0, 'chagyrskaya': 2}       0.024            0.572
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO -   chr4:5862563:C:T None {'altai': 2, 'vindija': 2, 'denisova': 0, 'chagyrskaya': 2}       0.024            0.572
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO -  chr4:73845409:C:T None {'altai': 2, 'vindija': 2, 'denisova': 0, 'chagyrskaya': 2}       0.029            0.543
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO -  chr4:73845409:C:T None {'altai': 2, 'vindija': 2, 'denisova': 0, 'chagyrskaya': 2}       0.029            0.543
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO -  chr4:29029250:G:T None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.030            0.491
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO -  chr4:29029250:G:T None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.030            0.491
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - chr12:20445628:A:G None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.031            0.479
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - chr12:20445628:A:G None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.031            0.479
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - chr4:121761094:G:T None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.031            0.444
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - chr4:121761094:G:T None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.031            0.444
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - chr4:154437535:C:A None {'altai': 0, 'vindija': 0, 'denisova': 0, 'chagyrskaya': 2}       0.029            0.442
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - chr4:154437535:C:A None {'altai': 0, 'vindija': 0, 'denisova': 0, 'chagyrskaya': 2}       0.029            0.442
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - chr12:52538808:G:T None {'altai': 1, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.035            0.438
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - chr12:52538808:G:T None {'altai': 1, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.035            0.438
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - chr12:52538902:G:C None {'altai': 1, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.035            0.438
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - chr12:52538902:G:C None {'altai': 1, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.035            0.438
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - chr4:121762468:C:T None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.031            0.436
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - chr4:121762468:C:T None {'altai': 2, 'vindija': 2, 'denisova': 2, 'chagyrskaya': 2}       0.031            0.436
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:41,596] {subprocess.py:93} INFO - 4) Wer traegt die abgeleitete Base? Neandertaler-Individuen (von 3) und Denisova (Genotyp auf abgeleitet umgerechnet)
+[2026-12-07T16:01:41.596+0100] {subprocess.py:93} INFO - 4) Wer traegt die abgeleitete Base? Neandertaler-Individuen (von 3) und Denisova (Genotyp auf abgeleitet umgerechnet)
+[2026-12-07 16:01:41,597] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:41.597+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:41,597] {subprocess.py:93} INFO -  kandidaten  nean_traeger  denisova_traegt
+[2026-12-07T16:01:41.597+0100] {subprocess.py:93} INFO -  kandidaten  nean_traeger  denisova_traegt
+[2026-12-07 16:01:41,597] {subprocess.py:93} INFO -        2926             3             True
+[2026-12-07T16:01:41.597+0100] {subprocess.py:93} INFO -        2926             3             True
+[2026-12-07 16:01:41,597] {subprocess.py:93} INFO -        7212             3            False
+[2026-12-07T16:01:41.597+0100] {subprocess.py:93} INFO -        7212             3            False
+[2026-12-07 16:01:41,597] {subprocess.py:93} INFO -         248             2             True
+[2026-12-07T16:01:41.597+0100] {subprocess.py:93} INFO -         248             2             True
+[2026-12-07 16:01:41,597] {subprocess.py:93} INFO -        1625             2            False
+[2026-12-07T16:01:41.597+0100] {subprocess.py:93} INFO -        1625             2            False
+[2026-12-07 16:01:41,597] {subprocess.py:93} INFO -          55             1             True
+[2026-12-07T16:01:41.597+0100] {subprocess.py:93} INFO -          55             1             True
+[2026-12-07 16:01:41,597] {subprocess.py:93} INFO -        1137             1            False
+[2026-12-07T16:01:41.597+0100] {subprocess.py:93} INFO -        1137             1            False
+[2026-12-07 16:01:41,958] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:41.958+0100] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:41.959+0100] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T16:01:41.969+0100] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=genom_pipeline, task_id=mongodb_13, run_id=manual__2026-12-07T00:00:00+00:00, execution_date=20261207T000000, start_date=, end_date=20261207T150141
+[2026-12-07T16:01:41.974+0100] {dag.py:4175} INFO - [DAG TEST] end task task_id=mongodb_13 map_index=-1
+[2026-12-07T16:01:41.983+0100] {dag.py:4161} INFO - [DAG TEST] starting task_id=neo4j_14 map_index=-1
+[2026-12-07T16:01:41.983+0100] {dag.py:4164} INFO - [DAG TEST] running task <TaskInstance: genom_pipeline.neo4j_14 manual__2026-12-07T00:00:00+00:00 [scheduled]>
+[2026-12-07 16:01:41,997] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='neo4j_14' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T16:01:41.997+0100] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='genom_pipeline' AIRFLOW_CTX_TASK_ID='neo4j_14' AIRFLOW_CTX_EXECUTION_DATE='2026-12-07T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-07T00:00:00+00:00'
+[2026-12-07T16:01:41.997+0100] {taskinstance.py:430} INFO - ::endgroup::
+[2026-12-07 16:01:41,997] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07T16:01:41.997+0100] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-12-07 16:01:41,998] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "14_neo4j_genom.py"']
+[2026-12-07T16:01:41.998+0100] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'ENV="${GENOM_ENV:-$CONDA_PREFIX/../bde-kurs}"; export PATH="$ENV/bin:$PATH"; [ -x "$ENV/bin/java" ] && export JAVA_HOME="$ENV"; cd "<REPO>/src" && python "14_neo4j_genom.py"']
+[2026-12-07 16:01:42,006] {subprocess.py:86} INFO - Output:
+[2026-12-07T16:01:42.006+0100] {subprocess.py:86} INFO - Output:
+[2026-12-07 16:01:43,176] {subprocess.py:93} INFO - Received notification from DBMS server: <GqlStatusObject gql_status='01N50', status_description='warn: label does not exist. The label `Genom` does not exist. Verify that the spelling is correct.', position=<SummaryInputPosition line=1, column=10, offset=9>, raw_classification='UNRECOGNIZED', classification=<NotificationClassification.UNRECOGNIZED: 'UNRECOGNIZED'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'UNRECOGNIZED', '_severity': 'WARNING', '_position': {'offset': 9, 'line': 1, 'column': 10}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'MATCH (n:Genom) RETURN count(n) AS n'
+[2026-12-07T16:01:43.176+0100] {subprocess.py:93} INFO - Received notification from DBMS server: <GqlStatusObject gql_status='01N50', status_description='warn: label does not exist. The label `Genom` does not exist. Verify that the spelling is correct.', position=<SummaryInputPosition line=1, column=10, offset=9>, raw_classification='UNRECOGNIZED', classification=<NotificationClassification.UNRECOGNIZED: 'UNRECOGNIZED'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'UNRECOGNIZED', '_severity': 'WARNING', '_position': {'offset': 9, 'line': 1, 'column': 10}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'MATCH (n:Genom) RETURN count(n) AS n'
+[2026-12-07 16:01:45,334] {subprocess.py:93} INFO - Kandidaten in den Pilotregionen: 81 (erwartet 81: OAS 51 + TLR 30)
+[2026-12-07T16:01:45.334+0100] {subprocess.py:93} INFO - Kandidaten in den Pilotregionen: 81 (erwartet 81: OAS 51 + TLR 30)
+[2026-12-07 16:01:45,335] {subprocess.py:93} INFO - Haeufigkeiten fuer diese Kandidaten: 2106 (erwartet 81 * 26 = 2106)
+[2026-12-07T16:01:45.335+0100] {subprocess.py:93} INFO - Haeufigkeiten fuer diese Kandidaten: 2106 (erwartet 81 * 26 = 2106)
+[2026-12-07 16:01:45,335] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:45.335+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:45,335] {subprocess.py:93} INFO - Knoten je Label:
+[2026-12-07T16:01:45.335+0100] {subprocess.py:93} INFO - Knoten je Label:
+[2026-12-07 16:01:45,335] {subprocess.py:93} INFO -   Archaisch       4
+[2026-12-07T16:01:45.335+0100] {subprocess.py:93} INFO -   Archaisch       4
+[2026-12-07 16:01:45,335] {subprocess.py:93} INFO -   Gen             7
+[2026-12-07T16:01:45.335+0100] {subprocess.py:93} INFO -   Gen             7
+[2026-12-07 16:01:45,335] {subprocess.py:93} INFO -   Population      26
+[2026-12-07T16:01:45.335+0100] {subprocess.py:93} INFO -   Population      26
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   Region          3
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   Region          3
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   Superpopulation 5
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   Superpopulation 5
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   Variante        81
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   Variante        81
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO - Beziehungen je Typ:
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO - Beziehungen je Typ:
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   GEHOERT_ZU      7
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   GEHOERT_ZU      7
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   HAT_ALLEL       2106
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   HAT_ALLEL       2106
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   LIEGT_IN        71
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   LIEGT_IN        71
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   LIEGT_IN_REGION 81
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   LIEGT_IN_REGION 81
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   TEIL_VON        26
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   TEIL_VON        26
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO -   TRAEGT_ABGELEITET245
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO -   TRAEGT_ABGELEITET245
+[2026-12-07 16:01:45,336] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:45.336+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO - 1) Kandidaten je Gen (STAT2 = negativer Befund, OPTIONAL MATCH)
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO - 1) Kandidaten je Gen (STAT2 = negativer Befund, OPTIONAL MATCH)
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO -   gen  kandidaten
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO -   gen  kandidaten
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO -  OAS1          31
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO -  OAS1          31
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO -  OAS2           7
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO -  OAS2           7
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO -  OAS3           9
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO -  OAS3           9
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO - STAT2           0
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO - STAT2           0
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO -  TLR1          11
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO -  TLR1          11
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO - TLR10           6
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO - TLR10           6
+[2026-12-07 16:01:45,337] {subprocess.py:93} INFO -  TLR6           7
+[2026-12-07T16:01:45.337+0100] {subprocess.py:93} INFO -  TLR6           7
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO - 2) Welche archaischen Individuen tragen die abgeleitete Base? (Pfad Gen - Variante - Individuum)
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO - 2) Welche archaischen Individuen tragen die abgeleitete Base? (Pfad Gen - Variante - Individuum)
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO -   gen  individuum  varianten
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO -   gen  individuum  varianten
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO -  OAS1       altai         31
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO -  OAS1       altai         31
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO -  OAS1 chagyrskaya         31
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO -  OAS1 chagyrskaya         31
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO -  OAS1     vindija         31
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO -  OAS1     vindija         31
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO -  OAS2       altai          6
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO -  OAS2       altai          6
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO -  OAS2 chagyrskaya          6
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO -  OAS2 chagyrskaya          6
+[2026-12-07 16:01:45,338] {subprocess.py:93} INFO -  OAS2     vindija          6
+[2026-12-07T16:01:45.338+0100] {subprocess.py:93} INFO -  OAS2     vindija          6
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO -  OAS3       altai          8
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO -  OAS3       altai          8
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO -  OAS3 chagyrskaya          9
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO -  OAS3 chagyrskaya          9
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO -  OAS3     vindija          8
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO -  OAS3     vindija          8
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO -  TLR1       altai         11
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO -  TLR1       altai         11
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO -  TLR1 chagyrskaya         10
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO -  TLR1 chagyrskaya         10
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO -  TLR1    denisova          6
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO -  TLR1    denisova          6
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO -  TLR1     vindija         11
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO -  TLR1     vindija         11
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO - TLR10       altai          5
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO - TLR10       altai          5
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO - TLR10 chagyrskaya          5
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO - TLR10 chagyrskaya          5
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO - TLR10    denisova          3
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO - TLR10    denisova          3
+[2026-12-07 16:01:45,339] {subprocess.py:93} INFO - TLR10     vindija          6
+[2026-12-07T16:01:45.339+0100] {subprocess.py:93} INFO - TLR10     vindija          6
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO -  TLR6       altai          4
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO -  TLR6       altai          4
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO -  TLR6 chagyrskaya          7
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO -  TLR6 chagyrskaya          7
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO -  TLR6    denisova          1
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO -  TLR6    denisova          1
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO -  TLR6     vindija          5
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO -  TLR6     vindija          5
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO - 3) Mittlere Haeufigkeit je Region und Superpopulation (Gegenprobe zu PostgreSQL und MongoDB)
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO - 3) Mittlere Haeufigkeit je Region und Superpopulation (Gegenprobe zu PostgreSQL und MongoDB)
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO - region superpop  kandidaten  mittel_daf
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO - region superpop  kandidaten  mittel_daf
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO -    OAS      AFR          51       0.014
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO -    OAS      AFR          51       0.014
+[2026-12-07 16:01:45,340] {subprocess.py:93} INFO -    OAS      AMR          51       0.209
+[2026-12-07T16:01:45.340+0100] {subprocess.py:93} INFO -    OAS      AMR          51       0.209
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO -    OAS      EAS          51       0.191
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO -    OAS      EAS          51       0.191
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO -    OAS      EUR          51       0.347
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO -    OAS      EUR          51       0.347
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO -    OAS      SAS          51       0.255
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO -    OAS      SAS          51       0.255
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO -    TLR      AFR          30       0.015
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO -    TLR      AFR          30       0.015
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO -    TLR      AMR          30       0.140
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO -    TLR      AMR          30       0.140
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO -    TLR      EAS          30       0.351
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO -    TLR      EAS          30       0.351
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO -    TLR      EUR          30       0.216
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO -    TLR      EUR          30       0.216
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO -    TLR      SAS          30       0.167
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO -    TLR      SAS          30       0.167
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO - 
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO - 
+[2026-12-07 16:01:45,341] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:45.341+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - 4) Varianten in Genen, die alle drei Neandertaler tragen: mittlere Haeufigkeit in Europa
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - 4) Varianten in Genen, die alle drei Neandertaler tragen: mittlere Haeufigkeit in Europa
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - ======================================================================
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO -  gen            variante  mittel_daf_eur
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO -  gen            variante  mittel_daf_eur
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - OAS1 chr12:112933161:T:C           0.365
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - OAS1 chr12:112933161:T:C           0.365
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - OAS1 chr12:112930700:A:G           0.365
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - OAS1 chr12:112930700:A:G           0.365
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - OAS1 chr12:112926117:A:C           0.365
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - OAS1 chr12:112926117:A:C           0.365
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - OAS1 chr12:112925887:G:C           0.365
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - OAS1 chr12:112925887:G:C           0.365
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - OAS1 chr12:112925169:A:G           0.365
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - OAS1 chr12:112925169:A:G           0.365
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - OAS1 chr12:112925479:A:G           0.365
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - OAS1 chr12:112925479:A:G           0.365
+[2026-12-07 16:01:45,342] {subprocess.py:93} INFO - OAS1 chr12:112929790:A:G           0.365
+[2026-12-07T16:01:45.342+0100] {subprocess.py:93} INFO - OAS1 chr12:112929790:A:G           0.365
+[2026-12-07 16:01:45,343] {subprocess.py:93} INFO - OAS1 chr12:112925373:G:A           0.365
+[2026-12-07T16:01:45.343+0100] {subprocess.py:93} INFO - OAS1 chr12:112925373:G:A           0.365
+[2026-12-07 16:01:45,343] {subprocess.py:93} INFO - OAS1 chr12:112930444:C:A           0.365
+[2026-12-07T16:01:45.343+0100] {subprocess.py:93} INFO - OAS1 chr12:112930444:C:A           0.365
+[2026-12-07 16:01:45,343] {subprocess.py:93} INFO - OAS1 chr12:112925304:T:C           0.365
+[2026-12-07T16:01:45.343+0100] {subprocess.py:93} INFO - OAS1 chr12:112925304:T:C           0.365
+[2026-12-07 16:01:45,415] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:45.415+0100] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-12-07T16:01:45.416+0100] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-12-07T16:01:45.426+0100] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=genom_pipeline, task_id=neo4j_14, run_id=manual__2026-12-07T00:00:00+00:00, execution_date=20261207T000000, start_date=, end_date=20261207T150145
+[2026-12-07T16:01:45.433+0100] {dag.py:4175} INFO - [DAG TEST] end task task_id=neo4j_14 map_index=-1
+[2026-12-07T16:01:45.434+0100] {dagrun.py:850} INFO - Marking run <DagRun genom_pipeline @ 2026-12-07 00:00:00+00:00: manual__2026-12-07T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-07T16:01:45.435+0100] {dagrun.py:901} INFO - DagRun Finished: dag_id=genom_pipeline, execution_date=2026-12-07 00:00:00+00:00, run_id=manual__2026-12-07T00:00:00+00:00, run_start_date=2026-12-07 00:00:00+00:00, run_end_date=2026-12-07 15:01:45.435057+00:00, run_duration=54105.435057, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-07 00:00:00+00:00, data_interval_end=2026-12-07 00:00:00+00:00, dag_hash=None
